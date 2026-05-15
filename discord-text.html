@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discord Color Text Generator - TextCraft Pro</title>
+    <meta name="description" content="Create colorful Discord messages using ANSI codes. Easy copy and paste formatting tool for Discord text.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=gg+sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Using dom-to-image for PNG download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dom-to-image/2.6.0/dom-to-image.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root, [data-theme="dark"] {
+            --discord-bg: #36393f;
+            --discord-darker: #2f3136;
+            --discord-blurple: #5865F2;
+            --discord-blurple-hover: #4752c4;
+            --discord-text: #dcddde;
+            --discord-muted: #72767d;
+
+            /* Standard Discord ANSI Colors */
+            --ansi-fg-30: #4f545c; /* Gray */
+            --ansi-fg-31: #dc322f; /* Red */
+            --ansi-fg-32: #859900; /* Green */
+            --ansi-fg-33: #b58900; /* Yellow */
+            --ansi-fg-34: #268bd2; /* Blue */
+            --ansi-fg-35: #d33682; /* Pink */
+            --ansi-fg-36: #2aa198; /* Cyan */
+            --ansi-fg-37: #ffffff; /* White */
+
+            --ansi-bg-40: #002b36; /* Navy */
+            --ansi-bg-41: #cb4b16; /* Orange */
+            --ansi-bg-42: #586e75; /* Marble Blue */
+            --ansi-bg-43: #657b83; /* Gray Turquoise */
+            --ansi-bg-44: #839496; /* Gray */
+            --ansi-bg-45: #6c71c4; /* Indigo */
+            --ansi-bg-46: #93a1a1; /* Light Gray */
+            --ansi-bg-47: #fdf6e3; /* Cream */
+        }
+        
+        [data-theme="light"] {
+            /* Discord uses the same ANSI colors roughly in light mode, but background is white. 
+               We will use the dark discord theme for the preview universally to ensure ANSI readability. */
+        }
+
+        .discord-hero {
+            text-align: center;
+            padding: 3rem 1.5rem 1rem;
+        }
+        
+        .discord-hero h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--discord-blurple);
+        }
+
+        .warning-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 170, 0, 0.1);
+            color: #ffaa00;
+            border: 1px solid rgba(255, 170, 0, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        /* Editor Layout */
+        .discord-app {
+            background: var(--discord-bg);
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            font-family: 'gg sans', 'Inter', sans-serif;
+            color: var(--discord-text);
+        }
+
+        .toolbar {
+            background: var(--discord-darker);
+            padding: 1rem;
+            border-bottom: 1px solid #202225;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .toolbar-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .toolbar-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--discord-muted);
+            width: 70px;
+        }
+
+        .color-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .color-btn:hover {
+            transform: scale(1.1);
+            border-color: #fff;
+        }
+
+        .format-btn {
+            background: #4f545c;
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+        .format-btn:hover { background: #686d73; }
+        
+        .divider {
+            width: 1px;
+            height: 24px;
+            background: #4f545c;
+            margin: 0 8px;
+        }
+
+        /* Editor Area */
+        .editor-wrapper {
+            padding: 1.5rem;
+            min-height: 200px;
+            background: var(--discord-bg);
+            position: relative;
+        }
+
+        #discord-editor {
+            width: 100%;
+            min-height: 150px;
+            outline: none;
+            font-size: 1rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        #discord-editor[placeholder]:empty:before {
+            content: attr(placeholder);
+            color: var(--discord-muted);
+            pointer-events: none;
+        }
+
+        /* Editor output rendering classes */
+        .ansi-bold { font-weight: bold; }
+        .ansi-underline { text-decoration: underline; }
+        .fg-30 { color: var(--ansi-fg-30); }
+        .fg-31 { color: var(--ansi-fg-31); }
+        .fg-32 { color: var(--ansi-fg-32); }
+        .fg-33 { color: var(--ansi-fg-33); }
+        .fg-34 { color: var(--ansi-fg-34); }
+        .fg-35 { color: var(--ansi-fg-35); }
+        .fg-36 { color: var(--ansi-fg-36); }
+        .fg-37 { color: var(--ansi-fg-37); }
+        
+        .bg-40 { background-color: var(--ansi-bg-40); }
+        .bg-41 { background-color: var(--ansi-bg-41); }
+        .bg-42 { background-color: var(--ansi-bg-42); }
+        .bg-43 { background-color: var(--ansi-bg-43); }
+        .bg-44 { background-color: var(--ansi-bg-44); }
+        .bg-45 { background-color: var(--ansi-bg-45); }
+        .bg-46 { background-color: var(--ansi-bg-46); }
+        .bg-47 { background-color: var(--ansi-bg-47); color: #000; } /* Cream BG needs dark text */
+
+        /* Sequence Builder */
+        .sequence-builder {
+            background: #202225;
+            padding: 10px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .sequence-preview {
+            display: flex;
+            gap: 4px;
+            min-width: 50px;
+            min-height: 20px;
+            background: #2f3136;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        
+        .seq-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        /* Action Bar */
+        .editor-actions {
+            background: var(--discord-darker);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #202225;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn-discord {
+            background: var(--discord-blurple);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+        .btn-discord:hover { background: var(--discord-blurple-hover); }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #4f545c;
+            color: #dcddde;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-outline:hover { background: #4f545c; color: #fff; }
+
+        /* Output Box */
+        .output-box {
+            background: #202225;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 4rem;
+        }
+        .output-box textarea {
+            width: 100%;
+            height: 100px;
+            background: transparent;
+            border: none;
+            color: var(--ansi-fg-32);
+            font-family: 'Courier New', monospace;
+            resize: none;
+            outline: none;
+        }
+
+        /* Tables */
+        .tables-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        @media (max-width: 768px) {
+            .tables-grid { grid-template-columns: 1fr; }
+        }
+
+        .ansi-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--glass-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+        }
+        .ansi-table th, .ansi-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .ansi-table th {
+            background: rgba(0,0,0,0.2);
+            color: var(--discord-blurple);
+            font-weight: 600;
+        }
+        .ansi-table tr:last-child td { border-bottom: none; }
+        
+        .color-swatch {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        /* Presets */
+        .preset-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 4rem;
+        }
+        .preset-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .preset-card:hover { border-color: var(--discord-blurple); transform: translateY(-2px); }
+        .preset-title { font-weight: 600; margin-bottom: 8px; color: var(--text-main); }
+        .preset-preview-mini {
+            background: var(--discord-bg);
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: var(--discord-text);
+        }
+        
+        .history-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .history-pill {
+            background: #202225;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border: 1px solid #4f545c;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="header-titles">
+                <h1>TextCraft <span>Pro</span></h1>
+            </a>
+            
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="instagram-fonts.html">Instagram</a>
+                <a href="tiktok-bio.html">TikTok Bio</a>
+                <a href="html-text-generator.html">HTML Text</a>
+                <a href="discord-text.html" class="active">Discord Text</a>
+                <a href="emoji-copy.html">Emoji Copy</a>
+            </nav>
+
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="discord-hero">
+            <h2>Discord Color Text Generator</h2>
+            <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 1rem;">Create colorful Discord messages using ANSI codes — copy and paste!</p>
+            <div class="warning-badge">
+                <i class="fa-solid fa-triangle-exclamation"></i> Works on Discord Desktop & Browser — not mobile
+            </div>
+        </section>
+
+        <div class="container">
+            
+            <!-- Main Application -->
+            <div class="discord-app" id="discord-app-capture">
+                <!-- Toolbar -->
+                <div class="toolbar">
+                    <div class="toolbar-row">
+                        <span class="toolbar-label">Format</span>
+                        <button class="format-btn" onclick="applyFormat('bold')"><i class="fa-solid fa-bold"></i></button>
+                        <button class="format-btn" onclick="applyFormat('underline')"><i class="fa-solid fa-underline"></i></button>
+                        <div class="divider"></div>
+                        <button class="format-btn" onclick="applyFormat('reset')"><i class="fa-solid fa-text-slash"></i> Reset Style</button>
+                        <button class="format-btn" onclick="clearEditor()"><i class="fa-solid fa-trash"></i> Clear</button>
+                    </div>
+
+                    <div class="toolbar-row">
+                        <span class="toolbar-label">Text (FG)</span>
+                        <div class="color-btn" style="background: var(--ansi-fg-31);" onclick="applyColor('fg', '31')" title="Red"></div>
+                        <div class="color-btn" style="background: var(--ansi-fg-34);" onclick="applyColor('fg', '34')" title="Blue"></div>
+                        <div class="color-btn" style="background: var(--ansi-fg-32);" onclick="applyColor('fg', '32')" title="Green"></div>
+                        <div class="color-btn" style="background: var(--ansi-fg-33);" onclick="applyColor('fg', '33')" title="Yellow"></div>
+                        <div class="color-btn" style="background: var(--ansi-fg-35);" onclick="applyColor('fg', '35')" title="Pink"></div>
+                        <div class="color-btn" style="background: var(--ansi-fg-36);" onclick="applyColor('fg', '36')" title="Cyan"></div>
+                        <div class="color-btn" style="background: var(--ansi-fg-37);" onclick="applyColor('fg', '37')" title="White"></div>
+                        <div class="color-btn" style="background: var(--ansi-fg-30);" onclick="applyColor('fg', '30')" title="Gray"></div>
+                    </div>
+
+                    <div class="toolbar-row">
+                        <span class="toolbar-label">Bg Color</span>
+                        <div class="color-btn" style="background: var(--ansi-bg-41);" onclick="applyColor('bg', '41')" title="Orange">BG</div>
+                        <div class="color-btn" style="background: var(--ansi-bg-45);" onclick="applyColor('bg', '45')" title="Indigo">BG</div>
+                        <div class="color-btn" style="background: var(--ansi-bg-47); color: #000;" onclick="applyColor('bg', '47')" title="Cream">BG</div>
+                        <div class="color-btn" style="background: var(--ansi-bg-40);" onclick="applyColor('bg', '40')" title="Dark Blue">BG</div>
+                        <div class="color-btn" style="background: var(--ansi-bg-44);" onclick="applyColor('bg', '44')" title="Gray">BG</div>
+                        <div class="color-btn" style="background: var(--ansi-bg-42);" onclick="applyColor('bg', '42')" title="Marble Blue">BG</div>
+                        <div class="color-btn" style="background: var(--ansi-bg-43);" onclick="applyColor('bg', '43')" title="Gray Turquoise">BG</div>
+                        <div class="color-btn" style="background: var(--ansi-bg-46);" onclick="applyColor('bg', '46')" title="Light Gray">BG</div>
+                    </div>
+
+                    <div class="sequence-builder">
+                        <span style="font-size: 0.8rem; color: var(--discord-muted); font-weight: 600;"><i class="fa-solid fa-palette"></i> Sequence</span>
+                        <div class="sequence-preview" id="seq-preview"></div>
+                        <button class="btn-outline" style="padding: 4px 10px; font-size: 0.8rem;" onclick="applySequence()">Apply to Selection</button>
+                        <button class="btn-outline" style="padding: 4px 10px; font-size: 0.8rem;" onclick="clearSequence()">Clear Seq</button>
+                    </div>
+                </div>
+
+                <!-- Editor -->
+                <div class="editor-wrapper">
+                    <div id="discord-editor" contenteditable="true" placeholder="Select text and click a color to format...">Welcome to TextCraft Pro!
+Select this text and click the red button above.</div>
+                </div>
+
+                <!-- Action Bar -->
+                <div class="editor-actions">
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn-outline" onclick="applyRainbow()"><i class="fa-solid fa-rainbow"></i> Rainbow Auto-Apply</button>
+                        <button class="btn-outline" onclick="downloadPNG()"><i class="fa-solid fa-download"></i> Download Image</button>
+                    </div>
+                    <button class="btn-discord" id="copy-btn" onclick="copyANSI()">
+                        <i class="fa-solid fa-copy"></i> Copy for Discord
+                    </button>
+                </div>
+            </div>
+
+            <!-- Code Output (Read only ANSI block) -->
+            <div class="output-box">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span style="color: var(--discord-muted); font-size: 0.8rem; font-weight: 600; text-transform: uppercase;">Generated ANSI Code</span>
+                </div>
+                <textarea id="ansi-output" readonly></textarea>
+            </div>
+
+            <!-- History & Presets -->
+            <div class="section-wrapper">
+                <h2 class="section-title">Message Presets</h2>
+                <div class="preset-grid">
+                    <div class="preset-card" onclick="loadPreset('announcement')">
+                        <div class="preset-title"><i class="fa-solid fa-bullhorn" style="color: var(--discord-blurple)"></i> Announcement</div>
+                        <div class="preset-preview-mini"><span class="fg-34 ansi-bold"># ANNOUNCEMENT</span><br><span class="fg-37">Server update tomorrow!</span></div>
+                    </div>
+                    <div class="preset-card" onclick="loadPreset('warning')">
+                        <div class="preset-title"><i class="fa-solid fa-triangle-exclamation" style="color: var(--ansi-fg-31)"></i> Warning</div>
+                        <div class="preset-preview-mini"><span class="fg-31 bg-40 ansi-bold"> [ ! ] WARNING </span><br><span class="fg-31">Rules have changed.</span></div>
+                    </div>
+                    <div class="preset-card" onclick="loadPreset('success')">
+                        <div class="preset-title"><i class="fa-solid fa-check-circle" style="color: var(--ansi-fg-32)"></i> Success</div>
+                        <div class="preset-preview-mini"><span class="fg-32 ansi-bold">✓ System Online</span><br><span class="fg-37">All services operational.</span></div>
+                    </div>
+                    <div class="preset-card" onclick="loadPreset('welcome')">
+                        <div class="preset-title"><i class="fa-solid fa-hand-wave" style="color: var(--ansi-fg-35)"></i> Welcome</div>
+                        <div class="preset-preview-mini"><span class="fg-35 ansi-underline">Welcome to the server!</span><br><span class="fg-36">Read the rules.</span></div>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 0;">Color History</h3>
+                <div class="history-pills" id="history-container">
+                    <span style="color: var(--text-muted); font-size: 0.9rem;">No history yet.</span>
+                </div>
+            </div>
+
+            <!-- Tables -->
+            <div class="section-wrapper">
+                <h2 class="section-title">Discord ANSI Color Reference</h2>
+                <div class="tables-grid">
+                    <div>
+                        <h3 style="margin-top: 0;">Text Colors (Foreground)</h3>
+                        <table class="ansi-table">
+                            <tr><th>Color</th><th>ANSI Code</th><th>Hex</th></tr>
+                            <tr><td><span class="color-swatch" style="background: var(--ansi-fg-30)"></span> Gray</td><td>30</td><td>#4f545c</td></tr>
+                            <tr><td><span class="color-swatch" style="background: var(--ansi-fg-31)"></span> Red</td><td>31</td><td>#dc322f</td></tr>
+                            <tr><td><span class="color-swatch" style="background: var(--ansi-fg-32)"></span> Green</td><td>32</td><td>#859900</td></tr>
+                            <tr><td><span class="color-swatch" style="background: var(--ansi-fg-33)"></span> Yellow</td><td>33</td><td>#b58900</td></tr>
+                            <tr><td><span class="color-swatch" style="background: var(--ansi-fg-34)"></span> Blue</td><td>34</td><td>#268bd2</td></tr>
+                            <tr><td><span class="color-swatch" style="background: var(--ansi-fg-35)"></span> Pink</td><td>35</td><td>#d33682</td></tr>
+                            <tr><td><span class="color-swatch" style="background: var(--ansi-fg-36)"></span> Cyan</td><td>36</td><td>#2aa198</td></tr>
+                            <tr><td><span class="color-swatch" style="background: var(--ansi-fg-37)"></span> White</td><td>37</td><td>#ffffff</td></tr>
+                        </table>
+                    </div>
+                    <div>
+                        <h3 style="margin-top: 0;">Background Colors</h3>
+                        <table class="ansi-table">
+                            <tr><th>Color</th><th>ANSI Code</th><th>Hex</th></tr>
+                            <tr><td><span class="color-swatch" style="background: var(--ansi-bg-40)"></span> Dark Blue</td><td>40</td><td>#002b36</td></tr>
+                            <tr><td><span class="color-swatch" style="background: var(--ansi-bg-41)"></span> Orange</td><td>41</td><td>#cb4b16</td></tr>
+                            <tr><td><span class="color-swatch" style="background: var(--ansi-bg-42)"></span> Marble Blue</td><td>42</td><td>#586e75</td></tr>
+                            <tr><td><span class="color-swatch" style="background: var(--ansi-bg-43)"></span> Gray Turquoise</td><td>43</td><td>#657b83</td></tr>
+                            <tr><td><span class="color-swatch" style="background: var(--ansi-bg-44)"></span> Gray</td><td>44</td><td>#839496</td></tr>
+                            <tr><td><span class="color-swatch" style="background: var(--ansi-bg-45)"></span> Indigo</td><td>45</td><td>#6c71c4</td></tr>
+                            <tr><td><span class="color-swatch" style="background: var(--ansi-bg-46)"></span> Light Gray</td><td>46</td><td>#93a1a1</td></tr>
+                            <tr><td><span class="color-swatch" style="background: var(--ansi-bg-47)"></span> Cream</td><td>47</td><td>#fdf6e3</td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How To Use -->
+            <div class="section-wrapper">
+                <h2 class="section-title">How to Use the Generator</h2>
+                <div class="steps-grid">
+                    <div class="step-card glass">
+                        <div class="step-icon">1</div>
+                        <h3>Write Your Message</h3>
+                        <p>Type out your full message in the editor box. You can use multiple lines!</p>
+                    </div>
+                    <div class="step-card glass">
+                        <div class="step-icon">2</div>
+                        <h3>Select & Format</h3>
+                        <p>Highlight a word or sentence with your mouse, then click a color from the toolbar.</p>
+                    </div>
+                    <div class="step-card glass">
+                        <div class="step-icon">3</div>
+                        <h3>Copy for Discord</h3>
+                        <p>Click the big blue button. This converts your design into raw ANSI escape codes.</p>
+                    </div>
+                    <div class="step-card glass">
+                        <div class="step-icon">4</div>
+                        <h3>Paste in Chat</h3>
+                        <p>Paste directly into Discord. It will appear inside a code block and render beautifully!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ -->
+            <div class="section-wrapper">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Why isn't this working on my phone?
+                            <i class="fa-solid fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Discord has not implemented ANSI color rendering for their iOS and Android mobile apps. Users on mobile will just see gray text in a code block.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Can I use custom hex colors?
+                            <i class="fa-solid fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>No. Discord's ANSI parser only supports the 8 specific foreground and 8 specific background colors shown in our reference table.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Why does the color reset sometimes?
+                            <i class="fa-solid fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Mixing certain backgrounds with certain foregrounds requires resetting the ANSI sequence (`\u001b[0m`). Our generator automatically handles this complex formatting for you!</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Does this work in Discord bios or status?
+                            <i class="fa-solid fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>No, ANSI codes require the ` ```ansi ` code block syntax, which only renders properly in server text channels and direct messages.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            What is the "Custom Sequence" feature?
+                            <i class="fa-solid fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>It allows you to build a repeating pattern (like Red, White, Blue). Highlight some text, click Apply, and it will color each character sequentially to match your pattern!</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            How do I remove formatting?
+                            <i class="fa-solid fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Highlight the text and click the "Reset Style" button in the toolbar, or simply click "Clear" to wipe the entire editor and start fresh.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Footer logic identical to site -->
+                <div class="footer-brand">
+                    <h2>TextCraft Pro</h2>
+                    <p>The ultimate tool for generating beautiful text styles.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h3>Tools</h3>
+                        <ul>
+                            <li><a href="index.html">Fancy Text Generator</a></li>
+                            <li><a href="instagram-fonts.html">Instagram Fonts</a></li>
+                            <li><a href="tiktok-bio.html">TikTok Bio</a></li>
+                            <li><a href="html-text-generator.html">HTML Text</a></li>
+                            <li><a href="discord-text.html" class="active">Discord Text</a></li>
+                            <li><a href="emoji-copy.html">Emoji Copy</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Legal</h3>
+                        <ul>
+                            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                            <li><a href="about.html">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Company</h3>
+                        <ul>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="about.html">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TextCraft Pro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    
+    <script>
+        const editor = document.getElementById('discord-editor');
+        const output = document.getElementById('ansi-output');
+        const seqPreview = document.getElementById('seq-preview');
+        const historyContainer = document.getElementById('history-container');
+        
+        let sequence = [];
+        let colorHistory = JSON.parse(localStorage.getItem('ansi_history')) || [];
+
+        // Save selection so toolbar clicks don't lose it
+        let savedRange = null;
+
+        editor.addEventListener('mouseup', saveSelection);
+        editor.addEventListener('keyup', saveSelection);
+        editor.addEventListener('mouseleave', saveSelection);
+
+        function saveSelection() {
+            const sel = window.getSelection();
+            if (sel.rangeCount > 0 && editor.contains(sel.anchorNode)) {
+                savedRange = sel.getRangeAt(0);
+            }
+        }
+
+        function restoreSelection() {
+            if (savedRange) {
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(savedRange);
+            }
+        }
+
+        // Apply single format (fg, bg, bold, underline, reset)
+        function applyFormat(type) {
+            restoreSelection();
+            const sel = window.getSelection();
+            if(sel.isCollapsed || !editor.contains(sel.anchorNode)) return;
+
+            const extract = savedRange.extractContents();
+            
+            // To prevent massive nesting, we flatten text content for simple resets/formatting
+            // However, to keep it simple, we wrap.
+            let span = document.createElement('span');
+            
+            if(type === 'reset') {
+                span.textContent = extract.textContent; // Strips inner formatting
+            } else {
+                span.appendChild(extract);
+                span.classList.add('ansi-token');
+                if(type === 'bold') span.classList.add('ansi-bold');
+                if(type === 'underline') span.classList.add('ansi-underline');
+            }
+            
+            savedRange.insertNode(span);
+            updateOutput();
+        }
+
+        function applyColor(type, code) {
+            // If text is selected, apply to text
+            restoreSelection();
+            const sel = window.getSelection();
+            
+            if(!sel.isCollapsed && editor.contains(sel.anchorNode)) {
+                const extract = savedRange.extractContents();
+                let span = document.createElement('span');
+                span.appendChild(extract);
+                span.classList.add('ansi-token');
+                span.classList.add(`${type}-${code}`);
+                span.dataset[type] = code;
+                savedRange.insertNode(span);
+                
+                addToHistory(type, code);
+                updateOutput();
+            } else {
+                // If no selection, add to custom sequence
+                sequence.push({type, code});
+                renderSequence();
+            }
+        }
+
+        function renderSequence() {
+            seqPreview.innerHTML = '';
+            sequence.forEach(item => {
+                let dot = document.createElement('div');
+                dot.className = 'seq-dot';
+                if(item.type === 'fg') {
+                    dot.style.background = `var(--ansi-fg-${item.code})`;
+                } else {
+                    dot.style.background = `var(--ansi-bg-${item.code})`;
+                    dot.style.borderRadius = '2px';
+                }
+                seqPreview.appendChild(dot);
+            });
+        }
+
+        function clearSequence() {
+            sequence = [];
+            renderSequence();
+        }
+
+        function applySequence() {
+            restoreSelection();
+            const sel = window.getSelection();
+            if(sel.isCollapsed || !editor.contains(sel.anchorNode) || sequence.length === 0) return;
+
+            const text = savedRange.toString();
+            savedRange.deleteContents();
+            
+            let seqIndex = 0;
+            let fragment = document.createDocumentFragment();
+            
+            for(let i=0; i<text.length; i++) {
+                if(text[i] === ' ' || text[i] === '\n') {
+                    fragment.appendChild(document.createTextNode(text[i]));
+                    continue;
+                }
+                
+                let span = document.createElement('span');
+                span.textContent = text[i];
+                span.classList.add('ansi-token');
+                
+                let currentItem = sequence[seqIndex % sequence.length];
+                span.classList.add(`${currentItem.type}-${currentItem.code}`);
+                span.dataset[currentItem.type] = currentItem.code;
+                
+                fragment.appendChild(span);
+                seqIndex++;
+            }
+            
+            savedRange.insertNode(fragment);
+            updateOutput();
+        }
+
+        function applyRainbow() {
+            const colors = ['31', '33', '32', '36', '34', '35']; // Red, Yellow, Green, Cyan, Blue, Pink
+            restoreSelection();
+            const sel = window.getSelection();
+            if(sel.isCollapsed || !editor.contains(sel.anchorNode)) return;
+
+            const text = savedRange.toString();
+            savedRange.deleteContents();
+            
+            let cIndex = 0;
+            let fragment = document.createDocumentFragment();
+            
+            for(let i=0; i<text.length; i++) {
+                if(text[i] === ' ' || text[i] === '\n') {
+                    fragment.appendChild(document.createTextNode(text[i]));
+                    continue;
+                }
+                let span = document.createElement('span');
+                span.textContent = text[i];
+                span.classList.add('ansi-token', `fg-${colors[cIndex % colors.length]}`);
+                span.dataset.fg = colors[cIndex % colors.length];
+                fragment.appendChild(span);
+                cIndex++;
+            }
+            savedRange.insertNode(fragment);
+            updateOutput();
+        }
+
+        function clearEditor() {
+            editor.innerHTML = '';
+            updateOutput();
+        }
+
+        // History Management
+        function addToHistory(type, code) {
+            let label = type === 'fg' ? 'Text: ' : 'Bg: ';
+            let entry = {type, code, label: label + code};
+            // Prevent duplicates
+            colorHistory = colorHistory.filter(h => h.code !== code || h.type !== type);
+            colorHistory.unshift(entry);
+            if(colorHistory.length > 5) colorHistory.pop();
+            localStorage.setItem('ansi_history', JSON.stringify(colorHistory));
+            renderHistory();
+        }
+
+        function renderHistory() {
+            if(colorHistory.length === 0) return;
+            historyContainer.innerHTML = '';
+            colorHistory.forEach(item => {
+                let pill = document.createElement('div');
+                pill.className = 'history-pill';
+                let colorVar = item.type === 'fg' ? `var(--ansi-fg-${item.code})` : `var(--ansi-bg-${item.code})`;
+                pill.innerHTML = `<span class="seq-dot" style="background: ${colorVar}"></span> ${item.label}`;
+                pill.onclick = () => applyColor(item.type, item.code);
+                historyContainer.appendChild(pill);
+            });
+        }
+
+        // Preset Loading
+        const templates = {
+            announcement: `<span class="ansi-token fg-34 ansi-bold" data-fg="34" data-bold="true"># ANNOUNCEMENT</span><br><span class="ansi-token fg-37" data-fg="37">Server update tomorrow!</span>`,
+            warning: `<span class="ansi-token fg-31 bg-40 ansi-bold" data-fg="31" data-bg="40" data-bold="true"> [ ! ] WARNING </span><br><span class="ansi-token fg-31" data-fg="31">Rules have changed.</span>`,
+            success: `<span class="ansi-token fg-32 ansi-bold" data-fg="32" data-bold="true">✓ System Online</span><br><span class="ansi-token fg-37" data-fg="37">All services operational.</span>`,
+            welcome: `<span class="ansi-token fg-35 ansi-underline" data-fg="35" data-underline="true">Welcome to the server!</span><br><span class="ansi-token fg-36" data-fg="36">Read the rules.</span>`
+        };
+
+        window.loadPreset = function(key) {
+            if(templates[key]) {
+                editor.innerHTML = templates[key];
+                updateOutput();
+                window.scrollTo({top: document.getElementById('discord-editor').offsetTop - 100, behavior: 'smooth'});
+            }
+        };
+
+        // Generation Logic
+        const ESC = "\u001b";
+        function updateOutput() {
+            // Walk the DOM tree of the editor and construct ANSI
+            let result = "```ansi\n";
+            
+            function traverse(node, currentStyles) {
+                let textResult = "";
+                
+                if (node.nodeType === Node.TEXT_NODE) {
+                    let text = node.nodeValue;
+                    if(text.length === 0) return "";
+                    
+                    // Generate ANSI sequence for current styles
+                    let codes = [];
+                    if(currentStyles.bold) codes.push('1');
+                    if(currentStyles.underline) codes.push('4');
+                    if(currentStyles.fg) codes.push(currentStyles.fg);
+                    if(currentStyles.bg) codes.push(currentStyles.bg);
+                    
+                    if(codes.length > 0) {
+                        textResult += `${ESC}[${codes.join(';')}m${text}${ESC}[0m`;
+                    } else {
+                        textResult += text;
+                    }
+                } 
+                else if (node.nodeType === Node.ELEMENT_NODE) {
+                    if (node.nodeName === 'BR') {
+                        textResult += "\n";
+                    } 
+                    else if (node.nodeName === 'DIV' || node.nodeName === 'P') {
+                        // Handle blocks
+                        let newStyles = {...currentStyles};
+                        let childrenText = "";
+                        for(let child of node.childNodes) {
+                            childrenText += traverse(child, newStyles);
+                        }
+                        textResult += "\n" + childrenText;
+                    }
+                    else {
+                        // Span or other inline
+                        let newStyles = {...currentStyles};
+                        if (node.classList.contains('ansi-bold')) newStyles.bold = true;
+                        if (node.classList.contains('ansi-underline')) newStyles.underline = true;
+                        if (node.dataset.fg) newStyles.fg = node.dataset.fg;
+                        if (node.dataset.bg) newStyles.bg = node.dataset.bg;
+                        
+                        for(let child of node.childNodes) {
+                            textResult += traverse(child, newStyles);
+                        }
+                    }
+                }
+                return textResult;
+            }
+            
+            let parsed = traverse(editor, {fg: null, bg: null, bold: false, underline: false});
+            
+            // Clean up leading newlines caused by empty divs
+            if(parsed.startsWith("\n")) parsed = parsed.substring(1);
+            
+            result += parsed;
+            result += "\n```";
+            output.value = result;
+        }
+
+        editor.addEventListener('input', updateOutput);
+
+        window.copyANSI = function() {
+            navigator.clipboard.writeText(output.value).then(() => {
+                const btn = document.getElementById('copy-btn');
+                const original = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+                btn.style.background = '#3ba55c'; // Discord Green
+                setTimeout(() => {
+                    btn.innerHTML = original;
+                    btn.style.background = 'var(--discord-blurple)';
+                }, 2000);
+            });
+        };
+
+        window.downloadPNG = function() {
+            const target = document.getElementById('discord-app-capture');
+            domtoimage.toPng(target, { bgcolor: '#36393f' })
+                .then(function (dataUrl) {
+                    var link = document.createElement('a');
+                    link.download = 'discord-text.png';
+                    link.href = dataUrl;
+                    link.click();
+                });
+        };
+
+        // Init
+        renderHistory();
+        updateOutput();
+    </script>
+</body>
+</html>

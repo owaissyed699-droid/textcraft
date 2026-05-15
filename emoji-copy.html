@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Copy and Paste - TextCraft Pro</title>
+    <meta name="description" content="Aesthetic emojis and kaomoji to copy and paste.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="header-titles">
+                <h1>TextCraft <span style="color: var(--text-main);">Pro</span></h1>
+            </a>
+            
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="instagram-fonts.html">Instagram</a>
+                <a href="tiktok-bio.html">TikTok</a>
+                <a href="discord-text.html">Discord</a>
+                <a href="emoji-copy.html" class="active">Emojis</a>
+            </nav>
+
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-intro">
+            <h2>Emoji Copy & Paste</h2>
+            <p>Browse our extensive collection of aesthetic symbols, kaomoji, and cute text faces. Type to combine text with emojis!</p>
+        </section>
+
+        <div class="container">
+            <div class="controls-container glass">
+                <div class="input-wrapper">
+                    <textarea id="text-input" placeholder="Type your text here to preview..." rows="2"></textarea>
+                    <div class="char-count"><span id="count">0</span> chars</div>
+                </div>
+                
+                <div class="actions">
+                    <div class="search-box">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Search styles...">
+                    </div>
+                    <button class="action-btn" id="share-btn">
+                        <i class="fa-solid fa-share-nodes"></i> Share Link
+                    </button>
+                </div>
+
+                <div class="categories" id="category-filters"></div>
+            </div>
+
+            <div class="results-container" id="results"></div>
+            
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h2>TextCraft Pro</h2>
+                    <p>The ultimate tool for generating beautiful text styles.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h3>Tools</h3>
+                        <ul>
+                            <li><a href="index.html">Fancy Text Generator</a></li>
+                            <li><a href="instagram-fonts.html">Instagram Fonts</a></li>
+                            <li><a href="tiktok-bio.html">TikTok Bio Fonts</a></li>
+                            <li><a href="discord-text.html">Discord Text</a></li>
+                            <li><a href="emoji-copy.html">Emoji Copy</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Legal</h3>
+                        <ul>
+                            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                            <li><a href="about.html">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Company</h3>
+                        <ul>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="about.html">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TextCraft Pro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

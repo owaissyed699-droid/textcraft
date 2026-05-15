@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TextCraft Pro - Best Fancy Text Generator & Font Maker</title>
+    <meta name="description" content="Generate 80+ beautiful, aesthetic, and cool text styles instantly. Real-time preview, copy and paste, mobile friendly, and premium fonts.">
+    <meta name="keywords" content="fancy text generator, cool fonts, aesthetic text, text styles, copy and paste fonts, instagram fonts, discord text, tiktok bio fonts">
+    <meta property="og:title" content="TextCraft Pro - Fancy Text Generator">
+    <meta property="og:description" content="Generate 80+ beautiful, aesthetic, and cool text styles instantly.">
+    <meta property="og:type" content="website">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="header-titles">
+                <h1>TextCraft <span style="color: var(--text-main);">Pro</span></h1>
+            </a>
+            
+            <nav class="main-nav">
+                <a href="index.html" class="active">Home</a>
+                <a href="instagram-fonts.html">Instagram</a>
+                <a href="tiktok-bio.html">TikTok</a>
+                <a href="discord-text.html">Discord</a>
+                <a href="emoji-copy.html">Emojis</a>
+            </nav>
+
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-intro">
+            <h2>Fancy Text Generator</h2>
+            <p>Type your text below to instantly generate over 80+ unique, aesthetic, and beautiful text styles. Click any style to copy it to your clipboard!</p>
+        </section>
+
+        <div class="container">
+            <div class="controls-container glass">
+                <div class="input-wrapper">
+                    <textarea id="text-input" placeholder="Type your text here to preview..." rows="2"></textarea>
+                    <div class="char-count"><span id="count">0</span> chars</div>
+                </div>
+                
+                <div class="actions">
+                    <div class="search-box">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Search styles (e.g., Bold, Cute)...">
+                    </div>
+                    <button class="action-btn" id="share-btn">
+                        <i class="fa-solid fa-share-nodes"></i> Share Link
+                    </button>
+                </div>
+
+                <div class="categories" id="category-filters">
+                    <!-- Category buttons will be injected here -->
+                </div>
+            </div>
+
+            <div class="results-container" id="results">
+                <!-- Style cards will be injected here -->
+            </div>
+            
+            <div class="section-wrapper">
+                <h2 class="section-title">How to Use TextCraft Pro</h2>
+                <div class="steps-grid">
+                    <div class="step-card glass">
+                        <div class="step-icon"><i class="fa-solid fa-keyboard"></i></div>
+                        <h3>1. Type Text</h3>
+                        <p>Enter your normal text into the input box at the top of the page.</p>
+                    </div>
+                    <div class="step-card glass">
+                        <div class="step-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <h3>2. Preview Styles</h3>
+                        <p>Watch instantly as your text transforms into 80+ beautiful fonts.</p>
+                    </div>
+                    <div class="step-card glass">
+                        <div class="step-icon"><i class="fa-solid fa-filter"></i></div>
+                        <h3>3. Filter & Search</h3>
+                        <p>Use the search bar or category buttons to find the perfect style.</p>
+                    </div>
+                    <div class="step-card glass">
+                        <div class="step-icon"><i class="fa-solid fa-heart"></i></div>
+                        <h3>4. Save Favorites</h3>
+                        <p>Click the heart icon on any font to save it to your favorites list.</p>
+                    </div>
+                    <div class="step-card glass">
+                        <div class="step-icon"><i class="fa-solid fa-copy"></i></div>
+                        <h3>5. Copy & Paste</h3>
+                        <p>Click the copy button and paste it on Instagram, Discord, or anywhere!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-wrapper">
+                <h2 class="section-title">Platform Compatibility</h2>
+                <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">Our fonts use standard Unicode characters, meaning they work perfectly across almost all social media and gaming platforms.</p>
+                <div class="platforms">
+                    <div class="platform-badge">
+                        <i class="fa-brands fa-instagram"></i>
+                        <span>Instagram</span>
+                    </div>
+                    <div class="platform-badge">
+                        <i class="fa-brands fa-tiktok"></i>
+                        <span>TikTok</span>
+                    </div>
+                    <div class="platform-badge">
+                        <i class="fa-brands fa-discord"></i>
+                        <span>Discord</span>
+                    </div>
+                    <div class="platform-badge">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>WhatsApp</span>
+                    </div>
+                    <div class="platform-badge">
+                        <i class="fa-brands fa-twitter"></i>
+                        <span>Twitter/X</span>
+                    </div>
+                    <div class="platform-badge">
+                        <i class="fa-solid fa-gamepad"></i>
+                        <span>Roblox</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-wrapper">
+                <h2 class="section-title">Why Choose Us</h2>
+                <div class="features-grid">
+                    <div class="feature-card glass">
+                        <i class="fa-solid fa-bolt feature-icon"></i>
+                        <div>
+                            <h3>Instant Generation</h3>
+                            <p>No waiting, no reloading. Your text transforms as you type.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card glass">
+                        <i class="fa-solid fa-font feature-icon"></i>
+                        <div>
+                            <h3>80+ Unique Styles</h3>
+                            <p>The largest collection of aesthetic, bold, cute, and flag fonts.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card glass">
+                        <i class="fa-solid fa-mobile-screen feature-icon"></i>
+                        <div>
+                            <h3>Mobile Friendly</h3>
+                            <p>Designed to look and work perfectly on all mobile devices.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card glass">
+                        <i class="fa-solid fa-shield-halved feature-icon"></i>
+                        <div>
+                            <h3>Privacy Focused</h3>
+                            <p>We don't save your text. Everything happens in your browser.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card glass">
+                        <i class="fa-solid fa-user-slash feature-icon"></i>
+                        <div>
+                            <h3>No Signup Required</h3>
+                            <p>100% free to use with no hidden fees or account requirements.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card glass">
+                        <i class="fa-solid fa-moon feature-icon"></i>
+                        <div>
+                            <h3>Premium Design</h3>
+                            <p>Enjoy a beautiful interface with full Dark/Light mode support.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-wrapper">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            How does TextCraft Pro work?
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>TextCraft Pro converts your standard text into specialized Unicode characters. These aren't actually "fonts" in the traditional sense, but rather unique character sets built into global text standards, allowing them to be copied and pasted anywhere.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Are these fonts free to use?
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes! Our fancy text generator is completely free. You can generate, copy, and use as many fonts as you like without any limitations or signups.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Will these fonts work on Instagram?
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Absolutely. Almost all of our text styles work perfectly in Instagram bios, captions, and comments. Just copy the generated text and paste it into the Instagram app.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Why do some characters show up as empty boxes?
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Empty boxes (or question marks) appear when your device or the specific app you are pasting into doesn't support those specific Unicode characters. However, 99% of modern smartphones and browsers support them.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            How do I save my favorite fonts?
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Simply click the heart icon on any font card. It will be saved locally in your browser so you can easily access it later by clicking the "Favorites" category filter.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Can I use these fonts in games like Roblox?
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes, many games including Roblox and Minecraft support Unicode characters in chat and usernames, allowing you to stand out from other players!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h2>TextCraft Pro</h2>
+                    <p>The ultimate tool for generating beautiful, aesthetic, and viral text styles for your social media and gaming profiles.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h3>Tools</h3>
+                        <ul>
+                            <li><a href="index.html">Fancy Text Generator</a></li>
+                            <li><a href="instagram-fonts.html">Instagram Fonts</a></li>
+                            <li><a href="tiktok-bio.html">TikTok Bio Fonts</a></li>
+                            <li><a href="discord-text.html">Discord Text</a></li>
+                            <li><a href="emoji-copy.html">Emoji Copy</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Legal</h3>
+                        <ul>
+                            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                            <li><a href="about.html">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Company</h3>
+                        <ul>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="about.html">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TextCraft Pro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

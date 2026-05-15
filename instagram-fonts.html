@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Fonts Generator - TextCraft Pro</title>
+    <meta name="description" content="Generate 80 stylish fonts for your Instagram bio, posts, and comments. Just copy and paste!">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        :root {
+            --ig-purple: #833ab4;
+            --ig-pink: #fd1d1d;
+            --ig-orange: #fcb045;
+            --ig-gradient: linear-gradient(45deg, var(--ig-orange), var(--ig-pink), var(--ig-purple));
+        }
+
+        .ig-text-gradient {
+            background: var(--ig-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hero Section */
+        .ig-hero {
+            text-align: center;
+            padding: 3rem 1.5rem 1rem;
+        }
+        
+        .ig-hero h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        /* Layout Grid */
+        .app-grid {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+            align-items: start;
+            margin-bottom: 3rem;
+        }
+        @media (max-width: 900px) {
+            .app-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Main Input Area */
+        .ig-input-container {
+            width: 100%;
+        }
+
+        .ig-textarea-wrapper {
+            background: var(--glass-bg);
+            border: 2px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 4px;
+            transition: border-color 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+        
+        .ig-textarea-wrapper:focus-within {
+            border-color: var(--ig-pink);
+            box-shadow: 0 10px 30px rgba(253, 29, 29, 0.15);
+        }
+
+        #main-input {
+            width: 100%;
+            min-height: 120px;
+            background: transparent;
+            border: none;
+            padding: 1.5rem;
+            font-size: 1.25rem;
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            resize: vertical;
+            outline: none;
+        }
+
+        /* Filters & Search */
+        .controls-row {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .search-bar:focus { border-color: var(--ig-pink); }
+
+        .category-nav {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            scrollbar-width: none;
+        }
+        .category-nav::-webkit-scrollbar { display: none; }
+        
+        .cat-link {
+            white-space: nowrap;
+            padding: 8px 16px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .cat-link:hover, .cat-link.active {
+            background: var(--ig-gradient);
+            color: white;
+            border-color: transparent;
+        }
+        
+        .cat-link.fav-link {
+            border-color: var(--ig-pink);
+            color: var(--ig-pink);
+        }
+        .cat-link.fav-link:hover, .cat-link.fav-link.active {
+            color: white;
+        }
+
+        /* Mockup */
+        .ig-mockup {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            overflow: hidden;
+            position: sticky;
+            top: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .ig-mockup-header {
+            background: var(--ig-gradient);
+            height: 60px;
+        }
+        
+        .ig-mockup-body {
+            padding: 20px;
+            background: var(--bg-main);
+        }
+        
+        .ig-profile-top {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .ig-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--glass-border);
+            border: 2px solid var(--bg-main);
+            outline: 2px solid var(--ig-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--text-muted);
+        }
+        
+        .ig-stats {
+            display: flex;
+            gap: 15px;
+            flex: 1;
+            justify-content: space-around;
+            text-align: center;
+        }
+        .ig-stat-num { font-weight: 700; color: var(--text-main); }
+        .ig-stat-lbl { font-size: 0.75rem; color: var(--text-muted); }
+        
+        .ig-bio-name { font-weight: 700; margin-bottom: 4px; color: var(--text-main); }
+        .ig-bio-text { 
+            font-size: 0.9rem; 
+            line-height: 1.4; 
+            color: var(--text-main);
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            min-height: 20px;
+        }
+
+        /* Font Cards */
+        .category-section { margin-bottom: 3rem; scroll-margin-top: 80px; }
+        .category-title { 
+            font-size: 1.5rem; 
+            margin-bottom: 1.5rem; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px;
+            color: var(--text-main);
+            text-transform: capitalize;
+        }
+
+        .fonts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .font-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            position: relative;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .font-card:hover {
+            border-color: var(--ig-pink);
+            box-shadow: 0 5px 15px rgba(253, 29, 29, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .font-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .font-name {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .fav-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: 0.2s;
+        }
+        .fav-btn:hover { color: var(--ig-pink); transform: scale(1.1); }
+        .fav-btn.active { color: var(--ig-pink); }
+
+        .font-preview {
+            font-size: 1.25rem;
+            color: var(--text-main);
+            word-break: break-all;
+            min-height: 30px;
+        }
+
+        .copy-btn {
+            background: rgba(131, 58, 180, 0.1);
+            color: var(--ig-purple);
+            border: none;
+            padding: 8px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: auto;
+        }
+        [data-theme="dark"] .copy-btn { color: #e5a1ff; }
+        .copy-btn:hover { background: var(--ig-gradient); color: white; }
+        .copy-btn.success { background: #10b981; color: white; }
+
+        /* Extra Sections */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .tip-card {
+            background: var(--glass-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+        }
+        .tip-card h3 { color: var(--ig-pink); margin-bottom: 1rem; }
+        .tip-example {
+            background: rgba(0,0,0,0.1);
+            padding: 10px;
+            border-radius: 8px;
+            font-family: monospace;
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+        [data-theme="dark"] .tip-example { background: rgba(255,255,255,0.05); }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="header-titles">
+                <h1>TextCraft <span>Pro</span></h1>
+            </a>
+            
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="instagram-fonts.html" class="active">Instagram</a>
+                <a href="tiktok-bio.html">TikTok Bio</a>
+                <a href="html-text-generator.html">HTML Text</a>
+                <a href="discord-text.html">Discord Text</a>
+                <a href="emoji-copy.html">Emoji Copy</a>
+            </nav>
+
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="ig-hero">
+            <h2 class="ig-text-gradient">Instagram Fonts Generator</h2>
+            <p style="font-size: 1.1rem; color: var(--text-muted); max-width: 600px; margin: 0 auto;">
+                80 stylish fonts for your Instagram bio, posts, stories & comments.
+            </p>
+        </section>
+
+        <div class="container">
+            
+            <div class="app-grid">
+                <!-- Left: Editor & Controls -->
+                <div class="ig-input-container">
+                    <div class="ig-textarea-wrapper">
+                        <textarea id="main-input" placeholder="Your Text Here"></textarea>
+                    </div>
+                    
+                    <div class="controls-row">
+                        <div class="category-nav">
+                            <button class="cat-link active" onclick="filterCategory('all')">All</button>
+                            <button class="cat-link" onclick="filterCategory('business')">💼 Business</button>
+                            <button class="cat-link" onclick="filterCategory('aesthetic')">✨ Aesthetic</button>
+                            <button class="cat-link" onclick="filterCategory('cute')">💕 Cute</button>
+                            <button class="cat-link" onclick="filterCategory('bold')">💪 Bold</button>
+                            <button class="cat-link" onclick="filterCategory('elegant')">👑 Elegant</button>
+                            <button class="cat-link" onclick="filterCategory('minimalist')">◽ Minimalist</button>
+                            <button class="cat-link" onclick="filterCategory('fun')">🎉 Fun</button>
+                            <button class="cat-link" onclick="filterCategory('frames')">🖼 Frames</button>
+                            <button class="cat-link fav-link" onclick="filterCategory('favorites')"><i class="fa-solid fa-heart"></i> Favorites</button>
+                        </div>
+
+                        <input type="text" id="search-input" class="search-bar" placeholder="Search styles by name...">
+                    </div>
+
+                    <div id="results-container">
+                        <!-- Cards injected here -->
+                    </div>
+                </div>
+
+                <!-- Right: Mockup -->
+                <div>
+                    <div class="ig-mockup">
+                        <div class="ig-mockup-header"></div>
+                        <div class="ig-mockup-body">
+                            <div class="ig-profile-top">
+                                <div class="ig-avatar"><i class="fa-solid fa-user"></i></div>
+                                <div class="ig-stats">
+                                    <div><div class="ig-stat-num">124</div><div class="ig-stat-lbl">posts</div></div>
+                                    <div><div class="ig-stat-num">10.5K</div><div class="ig-stat-lbl">followers</div></div>
+                                    <div><div class="ig-stat-num">450</div><div class="ig-stat-lbl">following</div></div>
+                                </div>
+                            </div>
+                            <div class="ig-bio-name">Your Name</div>
+                            <div class="ig-bio-text" id="mockup-text">Your Text Here</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Extra Sections -->
+            <div class="section-wrapper" style="margin-top: 5rem;">
+                <h2 class="section-title">Instagram Bio Tips & Examples</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h3>💼 Business & Influencer</h3>
+                        <p>Use clean, legible fonts to maintain professionalism while standing out.</p>
+                        <div class="tip-example">
+                            CEO of 𝖳𝖾𝗑𝗍𝖢𝗋𝖺𝖿𝗍<br>
+                            Helping you ɢʀᴏᴡ<br>
+                            Click the link below 👇
+                        </div>
+                    </div>
+                    <div class="tip-card">
+                        <h3>✨ Aesthetic Creator</h3>
+                        <p>Use dreamy scripts or spaced out fonts. Match your symbols with your profile picture's color palette.</p>
+                        <div class="tip-example">
+                            𝒹𝓇𝑒𝒶𝓂𝒾𝓃𝑔 𝒶𝓌𝒶𝓎 ☁<br>
+                            L O N D O N<br>
+                            ✨ art & lifestyle ✨
+                        </div>
+                    </div>
+                    <div class="tip-card">
+                        <h3>💕 Cute & Kawaii</h3>
+                        <p>Perfect for fan pages or personal diaries. Use heavy emojis framing your text.</p>
+                        <div class="tip-example">
+                            A🌸n🌸i🌸m🌸e<br>
+                            (◕‿◕) Gamer girl<br>
+                            🎀 Let's be friends!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-wrapper">
+                <h2 class="section-title">How to Use</h2>
+                <div class="steps-grid">
+                    <div class="step-card glass">
+                        <div class="step-icon">1</div>
+                        <h3>Type Your Bio</h3>
+                        <p>Enter your text into the large input box at the top.</p>
+                    </div>
+                    <div class="step-card glass">
+                        <div class="step-icon">2</div>
+                        <h3>Check the Mockup</h3>
+                        <p>Look at the live Instagram phone mockup to see exactly how it will look on your profile.</p>
+                    </div>
+                    <div class="step-card glass">
+                        <div class="step-icon">3</div>
+                        <h3>Find a Style</h3>
+                        <p>Browse through 8 categories or use the search bar to find the perfect font.</p>
+                    </div>
+                    <div class="step-card glass">
+                        <div class="step-icon">4</div>
+                        <h3>Copy & Paste</h3>
+                        <p>Click "Copy" on your favorite font and paste it directly into your Instagram app!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-wrapper">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">Will these fonts work on all devices? <i class="fa-solid fa-chevron-down faq-icon"></i></button>
+                        <div class="faq-answer"><p>Yes! These use standard Unicode characters that are universally supported on iOS, Android, Mac, and Windows.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">Are these safe to use on Instagram? <i class="fa-solid fa-chevron-down faq-icon"></i></button>
+                        <div class="faq-answer"><p>Absolutely. They are just symbols formatted to look like letters, so Instagram treats them as standard text emojis.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">Why are some letters missing or showing as squares? <i class="fa-solid fa-chevron-down faq-icon"></i></button>
+                        <div class="faq-answer"><p>Very old operating systems might not have the latest Unicode font updates, but over 99% of modern smartphones will see them perfectly.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">Can I use these in comments and captions? <i class="fa-solid fa-chevron-down faq-icon"></i></button>
+                        <div class="faq-answer"><p>Yes, you can paste them anywhere text is accepted: Bios, Captions, Comments, Story Text, and even DMs.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">Do fancy fonts hurt my SEO/Discoverability? <i class="fa-solid fa-chevron-down faq-icon"></i></button>
+                        <div class="faq-answer"><p>Yes, slightly. Screen readers and Instagram's search algorithm cannot "read" these fonts easily. We recommend keeping your main "Name" field standard, and using fancy fonts in your "Bio" description.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">How do the Favorites work? <i class="fa-solid fa-chevron-down faq-icon"></i></button>
+                        <div class="faq-answer"><p>Click the heart icon on any font. It will be saved to your browser securely so the next time you visit, your favorite fonts are waiting in the Favorites tab!</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">Is there a character limit? <i class="fa-solid fa-chevron-down faq-icon"></i></button>
+                        <div class="faq-answer"><p>Instagram Bios have a strict 150 character limit. Note that some fancy Unicode characters count as 2 characters toward this limit!</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">Can I copy all of them at once? <i class="fa-solid fa-chevron-down faq-icon"></i></button>
+                        <div class="faq-answer"><p>We currently support copying individual styles to ensure they look perfect when pasted.</p></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h2>TextCraft Pro</h2>
+                    <p>The ultimate tool for generating beautiful text styles.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h3>Tools</h3>
+                        <ul>
+                            <li><a href="index.html">Fancy Text Generator</a></li>
+                            <li><a href="instagram-fonts.html" class="active">Instagram Fonts</a></li>
+                            <li><a href="tiktok-bio.html">TikTok Bio Fonts</a></li>
+                            <li><a href="html-text-generator.html">HTML Text</a></li>
+                            <li><a href="discord-text.html">Discord Text</a></li>
+                            <li><a href="emoji-copy.html">Emoji Copy</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Legal</h3>
+                        <ul>
+                            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                            <li><a href="about.html">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Company</h3>
+                        <ul>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="about.html">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TextCraft Pro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- 80 Unique Font Engine Logic -->
+    <script>
+        (() => {
+        const fonts = [
+          // INFLUENCER & BUSINESS
+          { name: 'Clean Bold', category: 'business', fn: t => Array.from(t).map(c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.includes(c) ? Array.from('𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇')['ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.indexOf(c)] : c).join('') },
+          { name: 'Small Caps', category: 'business', fn: t => Array.from(t).map(c => 'abcdefghijklmnopqrstuvwxyz'.includes(c) ? Array.from('ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ')['abcdefghijklmnopqrstuvwxyz'.indexOf(c)] : c).join('') },
+          { name: 'Professional Italic', category: 'business', fn: t => Array.from(t).map(c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.includes(c) ? Array.from('𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡𝘢𝘣𝘤𝘥𝘦𝘧𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻')['ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.indexOf(c)] : c).join('') },
+          { name: 'Serif Bold', category: 'business', fn: t => Array.from(t).map(c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.includes(c) ? Array.from('𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨pq𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳')['ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.indexOf(c)] : c).join('') },
+          { name: 'Tech Coder', category: 'business', fn: t => Array.from(t).map(c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.includes(c) ? Array.from('𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣')['ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.indexOf(c)] : c).join('') },
+          { name: 'Double Struck', category: 'business', fn: t => Array.from(t).map(c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.includes(c) ? Array.from('𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫')['ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.indexOf(c)] : c).join('') },
+          { name: 'Circled', category: 'business', fn: t => Array.from(t).map(c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.includes(c) ? Array.from('ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ')['ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.indexOf(c)] : c).join('') },
+          { name: 'Squared', category: 'business', fn: t => Array.from(t).map(c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.includes(c) ? Array.from('🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉')['ABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(c)] : c).join('') },
+          { name: 'Startup', category: 'business', fn: t => Array.from(t).map(c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.includes(c) ? Array.from('𝖠𝖡𝖢𝖣𝖤𝖥𝖦𝖧𝖨𝖩𝖪𝖫𝖬𝖭𝖮𝖯𝖰𝖱𝖲𝖳𝖴𝖵𝖶𝖷𝖸𝖹𝖺𝖻𝖼𝖽𝖾𝖿𝗀𝗁𝗂𝗃𝗄𝗅𝗆𝗇𝗈𝗉𝗊𝗋𝗌𝗍𝗎𝗏𝗐𝗑𝗒𝗓')['ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.indexOf(c)] : c).join('') },
+          { name: 'Negative Squared', category: 'business', fn: t => Array.from(t).map(c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.includes(c) ? Array.from('🅰🅱🅲🅳🅴🅵🅶🅷🅸🅹🅺🅻🅼🅽🅾🅿🆀🆁🆂🆃🆄🆅🆆🆇🆈🆉')['ABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(c)] : c).join('') },
+        
+          // AESTHETIC
+          { name: 'Script', category: 'aesthetic', fn: t => Array.from(t).map(c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.includes(c) ? Array.from('𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵𝒶𝒷𝒸𝒹ℯ𝒻ℊ𝒽𝒾𝒿𝓀𝓁𝓂𝓃ℴ𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏')['ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.indexOf(c)] : c).join('') },
+          { name: 'Dreamy', category: 'aesthetic', fn: t => Array.from(t).map(c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.includes(c) ? Array.from('𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃')['ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.indexOf(c)] : c).join('') },
+          { name: 'Italic', category: 'aesthetic', fn: t => Array.from(t).map(c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.includes(c) ? Array.from('𝐴𝐵𝐶𝐷𝐸𝐹𝐺𝐻𝐼𝐽𝐾𝐿𝑀𝑁𝑂𝑃𝑄𝑅𝑆𝑇𝑈𝑉𝑊𝑋𝑌𝑍𝑎𝑏𝑐𝑑𝑒𝑓𝑔ℎ𝑖𝑗𝑘𝑙𝑚𝑛𝑜𝑝𝑞𝑟𝑠𝑡𝑢𝑣𝑤𝑥𝑦𝑧')['ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.indexOf(c)] : c).join('') },
+          { name: 'Vaporwave', category: 'aesthetic', fn: t => Array.from(t).map(c => ' ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'.includes(c) ? Array.from('　ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ０１２３４５６７８９')[' ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'.indexOf(c)] : c).join('') },
+          { name: 'Moon', category: 'aesthetic', fn: t => '🌙' + Array.from(t).join('🌙') + '🌙' },
+          { name: 'Celestial', category: 'aesthetic', fn: t => '✦' + Array.from(t).join('·') + '✦' },
+          { name: 'Ocean', category: 'aesthetic', fn: t => '〰' + t + '〰' },
+          { name: 'Sparkle', category: 'aesthetic', fn: t => Array.from(t).map(c => c + '✨').join('') },
+          { name: 'Cloud', category: 'aesthetic', fn: t => '☁ ' + t + ' ☁' },
+          { name: 'Wavy', category: 'aesthetic', fn: t => Array.from(t).map(c => c + '̃').join('') },
+        
+          // CUTE
+          { name: 'Heart', category: 'cute', fn: t => Array.from(t).join('❤') },
+          { name: 'Star', category: 'cute', fn: t => Array.from(t).join('⭐') },
+          { name: 'Flower', category: 'cute', fn: t => Array.from(t).join('🌸') },
+          { name: 'Cherry Blossom', category: 'cute', fn: t => '🌺' + Array.from(t).join('🌺') + '🌺' },
+          { name: 'Butterfly', category: 'cute', fn: t => '🦋' + Array.from(t).join('🦋') + '🦋' },
+          { name: 'Rainbow', category: 'cute', fn: t => '🌈' + t + '🌈' },
+          { name: 'Bunny', category: 'cute', fn: t => '🐰' + Array.from(t).join('🐰') + '🐰' },
+          { name: 'Paw Print', category: 'cute', fn: t => Array.from(t).join('🐾') },
+          { name: 'Candy', category: 'cute', fn: t => '🍬' + Array.from(t).join('🍬') + '🍬' },
+          { name: 'Bow', category: 'cute', fn: t => '🎀' + t + '🎀' },
+          { name: 'Parenthesized', category: 'cute', fn: t => Array.from(t).map(c => 'abcdefghijklmnopqrstuvwxyz'.includes(c.toLowerCase()) ? Array.from('⒜⒝⒞⒟⒠⒡⒢⒣⒤⒥⒦⒧⒨⒩⒪⒫⒬⒭⒮⒯⒰⒱⒲⒳⒴⒵')['abcdefghijklmnopqrstuvwxyz'.indexOf(c.toLowerCase())] : c).join('') },
+          { name: 'Music Notes', category: 'cute', fn: t => '🎵' + Array.from(t).join('🎶') + '🎵' },
+        
+          // BOLD
+          { name: 'Bold Italic', category: 'bold', fn: t => Array.from(t).map(c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.includes(c) ? Array.from('𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝒊𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝒖𝒗𝒘𝒙𝒚𝒛')['ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.indexOf(c)] : c).join('') },
+          { name: 'Bold Script', category: 'bold', fn: t => Array.from(t).map(c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.includes(c) ? Array.from('𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃')['ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.indexOf(c)] : c).join('') },
+          { name: 'Sans Bold Italic', category: 'bold', fn: t => Array.from(t).map(c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.includes(c) ? Array.from('𝘼𝘽𝘾𝘿𝙀𝙁𝙂𝙃𝙄𝙅𝙆𝙇𝙈𝙉𝙊𝙋𝙌𝙍𝙎𝙏𝙐𝙑𝙒𝙓𝙔𝙕𝙖𝙗𝙘𝙙𝙚𝙛𝙜𝙝𝙞𝙟𝙠𝙡𝙢𝙣𝙤𝙥𝙦𝙧𝙨𝙩𝙪𝙫𝙬𝙭𝙮𝙯')['ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.indexOf(c)] : c).join('') },
+          { name: 'Fire', category: 'bold', fn: t => '🔥' + Array.from(t).join('🔥') + '🔥' },
+          { name: 'Explosion', category: 'bold', fn: t => '💥' + t + '💥' },
+          { name: 'Champion', category: 'bold', fn: t => '🏆' + t + '🏆' },
+          { name: 'Lightning', category: 'bold', fn: t => '⚡' + Array.from(t).join('⚡') + '⚡' },
+          { name: 'Sword', category: 'bold', fn: t => '⚔️' + t + '⚔️' },
+        
+          // ELEGANT
+          { name: 'Old English', category: 'elegant', fn: t => Array.from(t).map(c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.includes(c) ? Array.from('𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷')['ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.indexOf(c)] : c).join('') },
+          { name: 'Gothic', category: 'elegant', fn: t => Array.from(t).map(c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.includes(c) ? Array.from('𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖏𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟')['ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.indexOf(c)] : c).join('') },
+          { name: 'Crown', category: 'elegant', fn: t => '👑' + t + '👑' },
+          { name: 'Diamond', category: 'elegant', fn: t => '💎' + Array.from(t).join('💎') + '💎' },
+          { name: 'Rose', category: 'elegant', fn: t => '🌹' + t + '🌹' },
+          { name: 'Fleur de Lis', category: 'elegant', fn: t => '⚜' + Array.from(t).join('⚜') + '⚜' },
+          { name: 'Luxury', category: 'elegant', fn: t => '✦ ' + t + ' ✦' },
+          { name: 'Vintage', category: 'elegant', fn: t => '『' + t + '』' },
+        
+          // MINIMALIST
+          { name: 'Wide Spacing', category: 'minimalist', fn: t => Array.from(t).join('  ') },
+          { name: 'Dots Between', category: 'minimalist', fn: t => Array.from(t).join('·') },
+          { name: 'Superscript', category: 'minimalist', fn: t => Array.from(t).map(c => 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'.includes(c) ? Array.from('ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖᵠʳˢᵗᵘᵛʷˣʸᶻᴬᴮᶜᴰᴱᶠᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᵠᴿˢᵀᵁᵛᵂˣʸᶻ')['abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(c)] : c).join('') },
+          { name: 'Underline', category: 'minimalist', fn: t => Array.from(t).map(c => c + '̲').join('') },
+          { name: 'Strikethrough', category: 'minimalist', fn: t => Array.from(t).map(c => c + '̶').join('') },
+          { name: 'Sans Clean', category: 'minimalist', fn: t => Array.from(t).map(c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.includes(c) ? Array.from('𝖠𝖡𝖢𝖣𝖤𝖥𝖦𝖧𝖨𝖩𝖪𝖫𝖬𝖭𝖮𝖯𝖰𝖱𝖲𝖳𝖴𝖵𝖶𝖷𝖸𝖹𝖺𝖻𝖼𝖽𝖾𝖿𝗀𝗁𝗂𝗃𝗄𝗅𝗆𝗇𝗈𝗉𝗊𝗋𝗌𝗍𝗎𝗏𝗐𝗑𝗒𝗓')['ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.indexOf(c)] : c).join('') },
+          { name: 'Dashes', category: 'minimalist', fn: t => Array.from(t).join('-') },
+        
+          // FUN
+          { name: 'Upside Down', category: 'fun', fn: t => Array.from(t).map(c => ({a:'ɐ',b:'q',c:'ɔ',d:'p',e:'ǝ',f:'ɟ',g:'ƃ',h:'ɥ',i:'ᴉ',j:'ɾ',k:'ʞ',l:'l',m:'ɯ',n:'u',o:'o',p:'d',q:'b',r:'ɹ',s:'s',t:'ʇ',u:'n',v:'ʌ',w:'ʍ',x:'x',y:'ʎ',z:'z'}[c.toLowerCase()] || c)).reverse().join('') },
+          { name: 'Mirror', category: 'fun', fn: t => Array.from(t).reverse().join('') },
+          { name: 'Alien', category: 'fun', fn: t => '👽' + Array.from(t).join('·') + '👽' },
+          { name: 'Dragon', category: 'fun', fn: t => '🐉' + t + '🐉' },
+          { name: 'Unicorn', category: 'fun', fn: t => '🦄' + Array.from(t).join('✨') + '🦄' },
+          { name: 'Fairy', category: 'fun', fn: t => '🧚' + t + '🧚' },
+          { name: 'Mermaid', category: 'fun', fn: t => '🧜' + Array.from(t).join('〰') + '🧜' },
+          { name: 'Ghost', category: 'fun', fn: t => '👻' + Array.from(t).join('👻') + '👻' },
+          { name: 'Robot', category: 'fun', fn: t => '🤖' + t + '🤖' },
+          { name: 'Lucky', category: 'fun', fn: t => '🍀' + Array.from(t).join('🍀') + '🍀' },
+        
+          // FRAMES
+          { name: 'Star Frame', category: 'frames', fn: t => `★彡 ${t} 彡★` },
+          { name: 'Heart Frame', category: 'frames', fn: t => `❤ ${t} ❤` },
+          { name: 'Sparkle Frame', category: 'frames', fn: t => `✨ ${t} ✨` },
+          { name: 'Flower Frame', category: 'frames', fn: t => `🌸 ${t} 🌸` },
+          { name: 'Crown Frame', category: 'frames', fn: t => `👑 ${t} 👑` },
+          { name: 'Moon Frame', category: 'frames', fn: t => `🌙 ${t} 🌙` },
+          { name: 'Arrow Frame', category: 'frames', fn: t => `→ ${t} ←` },
+          { name: 'Diamond Border', category: 'frames', fn: t => `◆ ${t} ◆` },
+          { name: 'Kawaii', category: 'frames', fn: t => `(◕‿◕) ${t} (◕‿◕)` },
+          { name: 'Neon Brackets', category: 'frames', fn: t => `【${t}】` },
+          { name: 'Angel', category: 'frames', fn: t => `。・:*:・゜★ ${t} ★゜・:*:・。` },
+          { name: 'Aesthetic Bars', category: 'frames', fn: t => `━━━ ${t} ━━━` },
+          { name: 'Leaf', category: 'frames', fn: t => `🍃 ${t} 🍃` },
+          { name: 'Music', category: 'frames', fn: t => `🎵 ${t} 🎵` },
+          { name: 'Sparkle Heart', category: 'frames', fn: t => `✨❤ ${t} ❤✨` },
+        ];
+
+        // Ensure IDs exist for the logic
+        fonts.forEach(f => {
+            f.id = f.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+        });
+
+        const inputEl = document.getElementById('main-input');
+        const mockupTextEl = document.getElementById('mockup-text');
+        const resultsContainer = document.getElementById('results-container');
+        const searchInput = document.getElementById('search-input');
+        
+        let currentFilter = 'all';
+        let favorites = JSON.parse(localStorage.getItem('ig_favs_v2')) || [];
+
+        function renderFonts() {
+            resultsContainer.innerHTML = '';
+            let rawText = inputEl.value;
+            let text = rawText || "Your Text Here";
+            
+            const searchTerm = searchInput.value.toLowerCase();
+
+            // Group by category
+            const categories = [
+                { id: 'business', name: '💼 Business' },
+                { id: 'aesthetic', name: '✨ Aesthetic' },
+                { id: 'cute', name: '💕 Cute' },
+                { id: 'bold', name: '💪 Bold' },
+                { id: 'elegant', name: '👑 Elegant' },
+                { id: 'minimalist', name: '◽ Minimalist' },
+                { id: 'fun', name: '🎉 Fun' },
+                { id: 'frames', name: '🖼 Frames' }
+            ];
+
+            let renderedCount = 0;
+
+            categories.forEach(cat => {
+                if (currentFilter !== 'all' && currentFilter !== 'favorites' && currentFilter !== cat.id) return;
+
+                let categoryFonts = fonts.filter(f => f.category === cat.id);
+                
+                if (currentFilter === 'favorites') {
+                    categoryFonts = categoryFonts.filter(f => favorites.includes(f.id));
+                }
+
+                if (searchTerm) {
+                    categoryFonts = categoryFonts.filter(f => f.name.toLowerCase().includes(searchTerm));
+                }
+
+                if (categoryFonts.length === 0) return;
+                renderedCount++;
+
+                let catSection = document.createElement('div');
+                catSection.className = 'category-section';
+                catSection.id = 'cat-' + cat.id;
+                
+                let catTitle = document.createElement('h3');
+                catTitle.className = 'category-title';
+                catTitle.innerHTML = cat.name;
+                catSection.appendChild(catTitle);
+
+                let grid = document.createElement('div');
+                grid.className = 'fonts-grid';
+
+                categoryFonts.forEach(font => {
+                    let isFav = favorites.includes(font.id);
+                    let resultText = font.fn(text);
+
+                    let card = document.createElement('div');
+                    card.className = 'font-card';
+                    card.innerHTML = `
+                        <div class="font-card-header">
+                            <span class="font-name">${font.name}</span>
+                            <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav('${font.id}')">
+                                <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="font-preview" id="preview-${font.id}">${resultText}</div>
+                        <button class="copy-btn" onclick="copyCard('${font.id}', this)"><i class="fa-regular fa-copy"></i> Copy</button>
+                    `;
+                    grid.appendChild(card);
+                });
+
+                catSection.appendChild(grid);
+                resultsContainer.appendChild(catSection);
+            });
+
+            if (renderedCount === 0) {
+                resultsContainer.innerHTML = `<p style="text-align: center; color: var(--text-muted); padding: 2rem;">No styles found. Try adjusting your search or favorites!</p>`;
+            }
+
+            mockupTextEl.innerText = text;
+        }
+
+        window.toggleFav = function(id) {
+            if (favorites.includes(id)) {
+                favorites = favorites.filter(f => f !== id);
+            } else {
+                favorites.push(id);
+            }
+            localStorage.setItem('ig_favs_v2', JSON.stringify(favorites));
+            renderFonts();
+        }
+
+        window.copyCard = function(id, btn) {
+            const text = document.getElementById('preview-' + id).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const orig = btn.innerHTML;
+                btn.classList.add('success');
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied! ✓';
+                setTimeout(() => {
+                    btn.classList.remove('success');
+                    btn.innerHTML = orig;
+                }, 2000);
+            });
+        }
+
+        window.filterCategory = function(catId) {
+            currentFilter = catId;
+            document.querySelectorAll('.cat-link').forEach(el => el.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            renderFonts();
+            
+            // Smooth scroll to top of results if filtering
+            if (catId !== 'all' && catId !== 'favorites') {
+                const target = document.getElementById('cat-' + catId);
+                if(target) target.scrollIntoView({behavior: 'smooth', block: 'start'});
+            } else if (catId === 'all' || catId === 'favorites') {
+                document.getElementById('results-container').scrollIntoView({behavior: 'smooth', block: 'start'});
+            }
+        }
+
+        // Events
+        inputEl.addEventListener('input', renderFonts);
+        searchInput.addEventListener('input', renderFonts);
+
+        // Init
+        renderFonts();
+        })();
+    </script>
+</body>
+</html>

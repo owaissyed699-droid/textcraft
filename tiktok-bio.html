@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Bio Generator - TextCraft Pro</title>
+    <meta name="description" content="Create stylish TikTok bios with fancy fonts. Live preview your TikTok profile.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* TikTok Theme Overrides */
+        :root, [data-theme="dark"] {
+            --bg: #000000;
+            --accent-1: #fe2c55; /* TikTok Pink */
+            --accent-1-hover: #e0264b;
+            --accent-2: #69c9d0; /* TikTok Cyan */
+            --header-bg: #000000;
+            --glass-bg: #111111;
+            --glass-border: #333333;
+            --text-main: #ffffff;
+            --text-muted: #888888;
+            --input-bg: #222222;
+        }
+
+        [data-theme="light"] {
+            --bg: #ffffff;
+            --accent-1: #fe2c55;
+            --accent-1-hover: #e0264b;
+            --accent-2: #69c9d0;
+            --header-bg: #ffffff;
+            --glass-bg: #f5f5f5;
+            --glass-border: #e5e5e5;
+            --text-main: #000000;
+            --text-muted: #666666;
+            --input-bg: #ffffff;
+        }
+
+        body {
+            background: var(--bg);
+            background-image: none;
+        }
+
+        .header {
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .header-titles h1 {
+            color: var(--accent-1) !important;
+            background: none !important;
+            -webkit-text-fill-color: var(--accent-1) !important;
+        }
+
+        .header-titles span {
+            color: var(--text-main) !important;
+        }
+
+        /* Hero */
+        .tt-hero {
+            text-align: center;
+            padding: 3rem 1.5rem;
+        }
+
+        .tt-hero h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tt-hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* 2-Column Layout */
+        .tt-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .tt-layout {
+                grid-template-columns: 1fr;
+                /* On mobile, swap order so input is above mockup */
+                display: flex;
+                flex-direction: column;
+            }
+        }
+
+        /* Form Inputs */
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .tt-input {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 1rem;
+            color: var(--text-main);
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+        
+        .tt-input:focus {
+            outline: none;
+            border-color: var(--accent-1);
+        }
+
+        .tt-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+        }
+
+        .tt-btn {
+            background: var(--accent-1);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            width: 100%;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tt-btn:hover {
+            background: var(--accent-1-hover);
+        }
+
+        /* Phone Mockup */
+        .phone-mockup {
+            background: #000000 !important;
+            color: #ffffff !important;
+            border: 14px solid #333;
+            border-radius: 40px;
+            padding: 20px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(254, 44, 85, 0.15);
+            max-width: 320px;
+            margin: 0 auto;
+            height: 600px;
+            box-sizing: border-box;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 25px;
+            background: #333;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 10;
+        }
+
+        .tt-profile {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .tt-avatar {
+            width: 96px;
+            height: 96px;
+            background: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            margin: 0 auto 10px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+        }
+
+        .tt-username {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #ffffff !important;
+        }
+
+        .tt-stats {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .tt-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tt-stat-num { font-weight: 700; font-size: 1.1rem; color: #ffffff !important; }
+        .tt-stat-label { font-size: 0.8rem; color: #888; }
+
+        .tt-bio {
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            min-height: 60px;
+            white-space: pre-wrap;
+            padding: 0 10px;
+            line-height: 1.4;
+            color: #ffffff !important;
+        }
+
+        .tt-buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .tt-btn-follow {
+            background: var(--accent-1);
+            color: white;
+            border: none;
+            padding: 10px 40px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .tt-btn-icon {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+        }
+
+        .copy-bio-btn {
+            background: var(--accent-2);
+            color: #000;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            width: 100%;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Style Grid */
+        .tt-style-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .tt-style-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tt-style-name {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .tt-style-preview {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            min-height: 3rem;
+            word-break: break-all;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tt-use-btn {
+            background: var(--accent-1);
+            color: #ffffff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(254, 44, 85, 0.2);
+        }
+
+        .tt-use-btn:hover {
+            background: #d91a42;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(254, 44, 85, 0.4);
+        }
+
+        /* Tips */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .tip-card {
+            padding: 1.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+        }
+        
+        .tip-card h3 {
+            color: var(--accent-2);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="header-titles">
+                <h1>TextCraft <span>Pro</span></h1>
+            </a>
+            
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="instagram-fonts.html">Instagram</a>
+                <a href="tiktok-bio.html" class="active">TikTok Bio</a>
+                <a href="discord-text.html">Discord Text</a>
+                <a href="emoji-copy.html">Emoji Copy</a>
+            </nav>
+
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="tt-hero">
+            <h2>TikTok Bio Generator</h2>
+            <p>Create stylish TikTok bios with fancy fonts and instantly preview how it looks on your profile.</p>
+        </section>
+
+        <div class="container">
+            <div class="tt-layout">
+                <!-- Left Column: Input -->
+                <div class="tt-input-col" style="order: 1;">
+                    <div class="glass" style="padding: 2rem;">
+                        <div class="input-group">
+                            <label for="tt-username">Username</label>
+                            <input type="text" id="tt-username" class="tt-input" placeholder="@yourusername" value="@yourusername">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="tt-bio-input">Bio Text</label>
+                            <textarea id="tt-bio-input" class="tt-input" placeholder="Type your bio here..." rows="4">Link in bio! ✨</textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="tt-font-select">Fancy Font Style</label>
+                            <select id="tt-font-select" class="tt-input tt-select">
+                                <option value="Normal">Normal Text</option>
+                                <!-- Options injected by JS -->
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Mockup -->
+                <div class="tt-mockup-col" style="order: 2;">
+                    <div class="phone-mockup">
+                        <div class="phone-notch"></div>
+                        <div class="tt-profile">
+                            <div class="tt-avatar">TT</div>
+                            <div class="tt-username" id="mockup-username">@yourusername</div>
+                            
+                            <div class="tt-stats">
+                                <div class="tt-stat">
+                                    <span class="tt-stat-num">123</span>
+                                    <span class="tt-stat-label">Following</span>
+                                </div>
+                                <div class="tt-stat">
+                                    <span class="tt-stat-num">1.2M</span>
+                                    <span class="tt-stat-label">Followers</span>
+                                </div>
+                                <div class="tt-stat">
+                                    <span class="tt-stat-num">15M</span>
+                                    <span class="tt-stat-label">Likes</span>
+                                </div>
+                            </div>
+
+                            <div class="tt-bio" id="mockup-bio">Link in bio! ✨</div>
+
+                            <div class="tt-buttons">
+                                <button class="tt-btn-follow">Follow</button>
+                                <button class="tt-btn-icon"><i class="fa-brands fa-instagram"></i></button>
+                                <button class="tt-btn-icon"><i class="fa-solid fa-caret-down"></i></button>
+                            </div>
+                        </div>
+
+                        <button class="copy-bio-btn" id="copy-bio-btn">
+                            <i class="fa-regular fa-copy"></i> Copy Bio Text
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Styles Grid -->
+            <h2 class="section-title">Choose Your Style</h2>
+            <div class="tt-style-grid" id="tt-styles-container">
+                <!-- Injected via JS -->
+            </div>
+
+            <!-- Tips -->
+            <div class="section-wrapper">
+                <h2 class="section-title">TikTok Bio Tips</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h3><i class="fa-solid fa-compress"></i> Keep it Short</h3>
+                        <p>TikTok only allows 80 characters in your bio. Make every single letter count!</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3><i class="fa-solid fa-face-smile"></i> Use Emojis</h3>
+                        <p>Emojis break up text and draw the eye to important links or calls to action.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3><i class="fa-solid fa-magnifying-glass"></i> Add Keywords</h3>
+                        <p>Include keywords related to your niche so people know exactly what you post.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3><i class="fa-solid fa-arrows-rotate"></i> Update Regularly</h3>
+                        <p>Change your bio to promote your latest video, milestone, or social link.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h2>TextCraft Pro</h2>
+                    <p>The ultimate tool for generating beautiful text styles.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h3>Tools</h3>
+                        <ul>
+                            <li><a href="index.html">Fancy Text Generator</a></li>
+                            <li><a href="instagram-fonts.html">Instagram Fonts</a></li>
+                            <li><a href="tiktok-bio.html" class="active">TikTok Bio</a></li>
+                            <li><a href="discord-text.html">Discord Text</a></li>
+                            <li><a href="emoji-copy.html">Emoji Copy</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Legal</h3>
+                        <ul>
+                            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                            <li><a href="about.html">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Company</h3>
+                        <ul>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="about.html">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TextCraft Pro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Load the main script to get access to the 'styles' array -->
+    <script src="script.js"></script>
+    
+    <!-- Custom logic for TikTok page -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const usernameInput = document.getElementById('tt-username');
+            const bioInput = document.getElementById('tt-bio-input');
+            const fontSelect = document.getElementById('tt-font-select');
+            
+            const mockupUsername = document.getElementById('mockup-username');
+            const mockupBio = document.getElementById('mockup-bio');
+            const copyBtn = document.getElementById('copy-bio-btn');
+            const stylesContainer = document.getElementById('tt-styles-container');
+
+            // 1. Populate Dropdown & Grid using styles array from script.js
+            const selectedStyleNames = [
+                'Sans Bold', 'Script', 'Italic', 'Vaporwave', 'Double Struck', 'L33t', 'Small Caps',
+                'Circled', 'Squares', 'Calligraphy', 'Dreamy', 'Moon', 'Old English', 'Fraktur Bold', 'Inverted',
+                'Cyber', 'Mirror', 'Cursive', 'Classic Boxed', 'Fullwidth', 'Fire',
+                'Star', 'Heart', 'Mini Superscript', 'Zalgo Glitch', 'Bracket', 'Fancy Dots',
+                'Greek Style', 'Blossom', 'Rainbow', 'Sparkle', 'USA'
+            ];
+            
+            const selectedStyles = styles.filter(s => selectedStyleNames.includes(s.name));
+
+            // Populate Dropdown
+            selectedStyles.forEach(s => {
+                const opt = document.createElement('option');
+                opt.value = s.name;
+                opt.textContent = s.name;
+                fontSelect.appendChild(opt);
+            });
+
+            // Populate Grid
+            stylesContainer.innerHTML = selectedStyles.map(s => {
+                // generate a preview text for the card
+                const previewText = s.fn("Link in bio");
+                return `
+                    <div class="tt-style-card">
+                        <div class="tt-style-name">${s.name}</div>
+                        <div class="tt-style-preview">${previewText}</div>
+                        <button class="tt-use-btn" data-style="${s.name}">Use This Style</button>
+                    </div>
+                `;
+            }).join('');
+
+            // 2. Update Mockup Function
+            function updateMockup() {
+                // Update Username
+                let userText = usernameInput.value.trim() || '@yourusername';
+                if(!userText.startsWith('@')) userText = '@' + userText;
+                mockupUsername.textContent = userText;
+
+                // Update Bio with selected style
+                const rawText = bioInput.value || 'Link in bio! ✨';
+                const selectedStyleName = fontSelect.value;
+                
+                let styledText = rawText;
+                if(selectedStyleName !== "Normal") {
+                    const styleObj = styles.find(s => s.name === selectedStyleName);
+                    if(styleObj) styledText = styleObj.fn(rawText);
+                }
+                
+                mockupBio.textContent = styledText;
+            }
+
+            // 3. Event Listeners for Live Preview
+            usernameInput.addEventListener('input', updateMockup);
+            bioInput.addEventListener('input', updateMockup);
+            fontSelect.addEventListener('change', updateMockup);
+
+            // 4. Grid Button Clicks
+            stylesContainer.addEventListener('click', (e) => {
+                if(e.target.classList.contains('tt-use-btn')) {
+                    const styleName = e.target.getAttribute('data-style');
+                    fontSelect.value = styleName;
+                    updateMockup();
+                    
+                    // Scroll to mockup
+                    document.querySelector('.phone-mockup').scrollIntoView({behavior: 'smooth', block: 'center'});
+                }
+            });
+
+            // 5. Copy Bio Text
+            copyBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText(mockupBio.textContent).then(() => {
+                    const originalHTML = copyBtn.innerHTML;
+                    copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+                    copyBtn.style.background = '#10b981'; // Green
+                    copyBtn.style.color = '#fff';
+                    
+                    setTimeout(() => {
+                        copyBtn.innerHTML = originalHTML;
+                        copyBtn.style.background = 'var(--accent-2)';
+                        copyBtn.style.color = '#000';
+                    }, 2000);
+                });
+            });
+
+            // Initialize
+            updateMockup();
+        });
+    </script>
+</body>
+</html>

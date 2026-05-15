@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Text Generator - TextCraft Pro</title>
+    <meta name="description" content="Create stunning styled text with colors, gradients, shadows and strokes. Perfect for web design and Roblox.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Bangers&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Using dom-to-image as it handles SVG foreignObject which works better for CSS text-gradients than html2canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dom-to-image/2.6.0/dom-to-image.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Generator Layout */
+        .html-hero {
+            text-align: center;
+            padding: 3rem 1.5rem 1rem;
+        }
+        
+        .html-hero h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .html-hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .badges-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .badge {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .gen-layout {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        @media (max-width: 992px) {
+            .gen-layout { grid-template-columns: 1fr; }
+        }
+
+        /* Left Column Controls */
+        .controls-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .control-group {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .control-title {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.1rem;
+        }
+
+        .input-row {
+            margin-bottom: 1rem;
+        }
+
+        .input-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .input-row label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--glass-border);
+            background: var(--bg);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        .text-input:focus {
+            outline: none;
+            border-color: var(--accent-1);
+        }
+
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: var(--accent-1);
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 0 10px rgba(124, 58, 237, 0.5);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: var(--glass-border);
+            border-radius: 2px;
+        }
+
+        /* Color Picker */
+        .color-picker-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        input[type="color"] {
+            -webkit-appearance: none;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            padding: 0;
+            background: none;
+        }
+        input[type="color"]::-webkit-color-swatch-wrapper {
+            padding: 0;
+        }
+        input[type="color"]::-webkit-color-swatch {
+            border: 2px solid var(--glass-border);
+            border-radius: 8px;
+        }
+
+        /* Checkbox */
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            user-select: none;
+            margin-top: 10px;
+        }
+        .checkbox-row input {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-1);
+        }
+
+        .select-input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--glass-border);
+            background: var(--bg);
+            color: var(--text-main);
+            font-family: inherit;
+        }
+
+        /* Presets quick row */
+        .quick-presets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .quick-preset-btn {
+            background: var(--glass-border);
+            color: var(--text-main);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .quick-preset-btn:hover {
+            background: var(--accent-1);
+            color: #fff;
+        }
+
+        /* Background Tester */
+        .bg-tester {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .bg-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid var(--glass-border);
+            cursor: pointer;
+        }
+
+        /* Action Buttons */
+        .action-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+        .action-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-primary { background: var(--accent-1); color: #ffffff !important; }
+        .btn-primary:hover { background: #5b21b6 !important; opacity: 1; color: #ffffff !important; }
+        .btn-secondary { background: var(--glass-border); color: var(--text-main); }
+        .btn-secondary:hover { background: #555; color: #fff; }
+
+        /* Right Column Preview */
+        .preview-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        [data-theme="dark"] {
+            --preview-bg: #1e1b3a;
+            --preview-border: #333333;
+        }
+        [data-theme="light"] {
+            --preview-bg: #f8f7ff;
+            --preview-border: #e2e0ff;
+        }
+
+        .preview-box {
+            background: var(--preview-bg, #1a1a2e);
+            border: 2px solid var(--preview-border, #333);
+            border-radius: 12px;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.1);
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* The actual styled text element */
+        #styled-text {
+            word-break: break-word;
+            text-align: center;
+            /* Will be manipulated via JS inline styles */
+            line-height: 1.2;
+            padding: 10px; /* buffer for drop shadows */
+        }
+
+        /* Output Tabs */
+        .output-section {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .output-tabs {
+            display: flex;
+            background: rgba(0,0,0,0.2);
+            border-bottom: 1px solid var(--glass-border);
+        }
+        
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        
+        .tab-btn.active {
+            color: var(--accent-1);
+            background: var(--glass-bg);
+            border-bottom: 2px solid var(--accent-1);
+        }
+
+        .output-content {
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .code-textarea {
+            width: 100%;
+            height: 150px;
+            background: #0d0d1a;
+            color: #00ffcc;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--glass-border);
+            resize: none;
+            box-sizing: border-box;
+            font-size: 0.9rem;
+        }
+
+        .copy-code-btn {
+            position: absolute;
+            top: 35px;
+            right: 35px;
+            background: var(--accent-1);
+            color: #fff;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        /* Preset Cards Grid */
+        .preset-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+        .preset-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+        }
+        .preset-preview {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .preset-card button {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Roblox Section */
+        .roblox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .roblox-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent-1);
+        }
+
+        /* Animations Keyframes */
+        @keyframes anim-pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        @keyframes anim-shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        @keyframes anim-bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+        @keyframes anim-glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.5) drop-shadow(0 0 10px rgba(255,255,255,0.5)); }
+        }
+
+        .anim-pulse { animation: anim-pulse 2s infinite ease-in-out; }
+        .anim-shake { animation: anim-shake 0.8s infinite linear; }
+        .anim-bounce { animation: anim-bounce 2s infinite ease-in-out; }
+        .anim-glow { animation: anim-glow 2s infinite ease-in-out; }
+        
+        .rainbow-text {
+            background: linear-gradient(to right, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .preview-updated {
+            box-shadow: 0 0 20px #7c3aed !important;
+            border-color: #7c3aed !important;
+            transition: box-shadow 0.1s ease, border-color 0.1s ease !important;
+        }
+
+        .floating-preview-bar {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: #1e1b3a;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            z-index: 100;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #333;
+        }
+
+        .floating-preview-bar.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .floating-preview-text-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            max-height: 40px;
+        }
+
+        .floating-styled-text {
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow: hidden;
+        }
+
+        .floating-up-btn {
+            background: var(--accent-1);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            margin-left: 20px;
+            transition: 0.2s;
+        }
+        .floating-up-btn:hover { background: var(--accent-1-hover); }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="header-titles">
+                <h1>TextCraft <span>Pro</span></h1>
+            </a>
+            
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="instagram-fonts.html">Instagram</a>
+                <a href="tiktok-bio.html">TikTok Bio</a>
+                <a href="html-text-generator.html" class="active">HTML Text</a>
+                <a href="discord-text.html">Discord Text</a>
+                <a href="emoji-copy.html">Emoji Copy</a>
+            </nav>
+
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="floating-preview-bar" id="floating-preview-bar">
+        <div class="floating-preview-text-container">
+            <div id="floating-styled-text" class="floating-styled-text">Hello World</div>
+        </div>
+        <button class="floating-up-btn" onclick="scrollToPreview()"><i class="fa-solid fa-arrow-up"></i> Full Preview</button>
+    </div>
+
+    <main>
+        <section class="html-hero">
+            <h2>HTML Text Generator</h2>
+            <p>Create stunning styled text with colors, gradients, shadows and strokes</p>
+            
+            <div class="badges-row">
+                <div class="badge"><i class="fa-solid fa-palette" style="color: var(--accent-1)"></i> Colors & Gradients</div>
+                <div class="badge"><i class="fa-solid fa-wand-magic-sparkles" style="color: var(--accent-2)"></i> Shadows & Strokes</div>
+                <div class="badge"><i class="fa-solid fa-gamepad" style="color: #10b981"></i> Roblox Ready</div>
+                <div class="badge"><i class="fa-solid fa-code" style="color: #3b82f6"></i> Web Design</div>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="gen-layout">
+                
+                <!-- Left Column: Controls -->
+                <div class="controls-col">
+                    
+                    <!-- Text & Presets -->
+                    <div class="control-group">
+                        <div class="control-title"><i class="fa-solid fa-keyboard"></i> Text Content</div>
+                        <div class="input-row">
+                            <input type="text" id="ctrl-text" class="text-input" value="Hello World">
+                        </div>
+                        <div class="input-row">
+                            <label>Quick Presets</label>
+                            <div class="quick-presets">
+                                <button type="button" class="quick-preset-btn" onclick="applyPreset('basic', event)">Basic</button>
+                                <button type="button" class="quick-preset-btn" onclick="applyPreset('roblox', event)">Roblox</button>
+                                <button type="button" class="quick-preset-btn" onclick="applyPreset('neon', event)">Neon</button>
+                                <button type="button" class="quick-preset-btn" onclick="applyPreset('gold', event)">Gold</button>
+                                <button type="button" class="quick-preset-btn" onclick="applyPreset('rainbow', event)">Rainbow</button>
+                                <button type="button" class="quick-preset-btn" onclick="applyPreset('threed', event)">3D Shadow</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Colors -->
+                    <div class="control-group">
+                        <div class="control-title"><i class="fa-solid fa-droplet"></i> Text Color</div>
+                        <div class="input-row">
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="ctrl-color1" value="#7c3aed">
+                                <span id="lbl-color1">#7c3aed</span>
+                            </div>
+                            <label class="checkbox-row">
+                                <input type="checkbox" id="ctrl-gradient"> Use Gradient
+                            </label>
+                        </div>
+                        <div class="input-row" id="gradient-col2-wrap" style="display: none; border-top: 1px dashed var(--glass-border); padding-top: 10px;">
+                            <label>Gradient End Color</label>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="ctrl-color2" value="#3b82f6">
+                                <span id="lbl-color2">#3b82f6</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stroke -->
+                    <div class="control-group">
+                        <div class="control-title"><i class="fa-solid fa-pen-nib"></i> Text Stroke</div>
+                        <div class="input-row">
+                            <label>Width <span id="lbl-strokeW">0px</span></label>
+                            <input type="range" id="ctrl-strokeW" min="0" max="10" value="0">
+                        </div>
+                        <div class="input-row">
+                            <label>Stroke Color</label>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="ctrl-strokeC" value="#000000">
+                                <span>Choose color</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shadow -->
+                    <div class="control-group">
+                        <div class="control-title"><i class="fa-solid fa-clone"></i> Text Shadow</div>
+                        <div class="input-row">
+                            <label>Distance <span id="lbl-shadowD">0px</span></label>
+                            <input type="range" id="ctrl-shadowD" min="0" max="20" value="0">
+                        </div>
+                        <div class="input-row">
+                            <label>Blur <span id="lbl-shadowB">0px</span></label>
+                            <input type="range" id="ctrl-shadowB" min="0" max="20" value="0">
+                        </div>
+                        <div class="input-row">
+                            <label>Shadow Color</label>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="ctrl-shadowC" value="#000000">
+                                <span>Choose color</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Font Settings -->
+                    <div class="control-group">
+                        <div class="control-title"><i class="fa-solid fa-font"></i> Typography & Extras</div>
+                        <div class="input-row">
+                            <label>Size <span id="lbl-size">48px</span></label>
+                            <input type="range" id="ctrl-size" min="12" max="120" value="48">
+                        </div>
+                        <div class="input-row">
+                            <label>Spacing <span id="lbl-spacing">0px</span></label>
+                            <input type="range" id="ctrl-spacing" min="0" max="20" value="0">
+                        </div>
+                        <div class="input-row">
+                            <label>Opacity <span id="lbl-opacity">100%</span></label>
+                            <input type="range" id="ctrl-opacity" min="10" max="100" value="100">
+                        </div>
+                        <div class="input-row">
+                            <label>Font Family</label>
+                            <select id="ctrl-fontF" class="select-input">
+                                <option value="Inter, sans-serif">Inter (Modern)</option>
+                                <option value="Arial, sans-serif">Arial</option>
+                                <option value="'Times New Roman', serif">Times New Roman</option>
+                                <option value="'Courier New', monospace">Courier New</option>
+                                <option value="'Impact', sans-serif">Impact</option>
+                                <option value="'Comic Sans MS', cursive">Comic Sans</option>
+                                <option value="Verdana, sans-serif">Verdana</option>
+                            </select>
+                        </div>
+                        <div class="input-row">
+                            <label>Font Weight</label>
+                            <select id="ctrl-fontW" class="select-input">
+                                <option value="400">Normal</option>
+                                <option value="600">Semi Bold</option>
+                                <option value="800" selected>Extra Bold</option>
+                            </select>
+                        </div>
+                        <div class="input-row">
+                            <label>Animation</label>
+                            <select id="ctrl-anim" class="select-input">
+                                <option value="none">None</option>
+                                <option value="anim-pulse">Pulse</option>
+                                <option value="anim-shake">Shake</option>
+                                <option value="anim-bounce">Bounce</option>
+                                <option value="anim-glow">Glow</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="control-group">
+                        <div class="control-title"><i class="fa-solid fa-gear"></i> Utilities</div>
+                        <div class="input-row">
+                            <label>Background Tester</label>
+                            <div class="bg-tester">
+                                <button class="bg-btn" style="background:#1a1a2e" onclick="testBg('#1a1a2e')"></button>
+                                <button class="bg-btn" style="background:#ffffff" onclick="testBg('#ffffff')"></button>
+                                <button class="bg-btn" style="background:#000000" onclick="testBg('#000000')"></button>
+                                <button class="bg-btn" style="background:#333333" onclick="testBg('#333333')"></button>
+                                <button class="bg-btn" style="background:#ffcccc" onclick="testBg('#ffcccc')"></button>
+                                <button class="bg-btn" style="background:#cce5ff" onclick="testBg('#cce5ff')"></button>
+                            </div>
+                        </div>
+                        <div class="action-row">
+                            <button class="action-btn btn-secondary" onclick="saveStyle()"><i class="fa-regular fa-floppy-disk"></i> Save</button>
+                            <button class="action-btn btn-secondary" onclick="loadStyle()"><i class="fa-solid fa-clock-rotate-left"></i> Load</button>
+                        </div>
+                        <button class="action-btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="downloadPNG()">
+                            <i class="fa-solid fa-download"></i> Download as PNG
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Right Column: Preview & Output -->
+                <div class="preview-col">
+                    
+                    <div class="preview-box" id="preview-container">
+                        <div id="styled-text">Hello World</div>
+                    </div>
+
+                    <div class="output-section">
+                        <div class="output-tabs">
+                            <button class="tab-btn active" data-tab="css">CSS Code</button>
+                            <button class="tab-btn" data-tab="html">HTML Code</button>
+                            <button class="tab-btn" data-tab="roblox">Roblox Code</button>
+                        </div>
+                        <div class="output-content">
+                            <textarea id="output-code" class="code-textarea" readonly></textarea>
+                            <button class="copy-code-btn" id="copy-code-btn"><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="glass" style="padding: 1.5rem; border-radius: 12px; margin-top: 1rem; border: 1px solid var(--glass-border);">
+                        <h3 style="margin-top: 0; color: var(--accent-1);"><i class="fa-solid fa-circle-info"></i> Roblox Notice</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0;">Roblox Rich Text supports font colors, sizes, families, and basic strokes. Advanced CSS features like drop-shadows, animations, and gradients will not appear in the Roblox Code tab.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Presets Section -->
+            <div class="section-wrapper">
+                <h2 class="section-title">Ready-to-Use Presets</h2>
+                <div class="preset-grid">
+                    <div class="preset-card">
+                        <div class="preset-preview" style="color: #ff0000; -webkit-text-stroke: 2px #000; font-family: Impact;">Pls Donate</div>
+                        <button type="button" onclick="applyPreset('roblox', event)">Use This Preset</button>
+                    </div>
+                    <div class="preset-card">
+                        <div class="preset-preview" style="color: #00ffcc; text-shadow: 0 0 15px #00ffcc;">Neon Sign</div>
+                        <button type="button" onclick="applyPreset('neon', event)">Use This Preset</button>
+                    </div>
+                    <div class="preset-card">
+                        <div class="preset-preview" style="background: linear-gradient(135deg, #ffd700, #ffaa00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; -webkit-text-stroke: 1px #664400; filter: drop-shadow(3px 3px 5px rgba(0,0,0,0.5));">Pure Gold</div>
+                        <button type="button" onclick="applyPreset('gold', event)">Use This Preset</button>
+                    </div>
+                    <div class="preset-card">
+                        <div class="preset-preview rainbow-text">Rainbow</div>
+                        <button type="button" onclick="applyPreset('rainbow', event)">Use This Preset</button>
+                    </div>
+                    <div class="preset-card">
+                        <div class="preset-preview" style="color: #ffffff; -webkit-text-stroke: 1px #000; text-shadow: 4px 4px 0 #333333;">3D Shadow</div>
+                        <button type="button" onclick="applyPreset('threed', event)">Use This Preset</button>
+                    </div>
+                    <div class="preset-card">
+                        <div class="preset-preview" style="color: #ffffff;">Basic White</div>
+                        <button type="button" onclick="applyPreset('basic', event)">Use This Preset</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How To Use -->
+            <div class="section-wrapper">
+                <h2 class="section-title">How to Use HTML Text Generator</h2>
+                <div class="steps-grid">
+                    <div class="step-card glass">
+                        <div class="step-icon">1</div>
+                        <h3>Type Your Text</h3>
+                        <p>Enter the text you want to style in the control panel.</p>
+                    </div>
+                    <div class="step-card glass">
+                        <div class="step-icon">2</div>
+                        <h3>Choose Colors</h3>
+                        <p>Pick a solid color or toggle the gradient option for a stunning blend.</p>
+                    </div>
+                    <div class="step-card glass">
+                        <div class="step-icon">3</div>
+                        <h3>Add Borders & Shadows</h3>
+                        <p>Use the stroke and shadow sliders to make your text pop off the screen.</p>
+                    </div>
+                    <div class="step-card glass">
+                        <div class="step-icon">4</div>
+                        <h3>Adjust Typography</h3>
+                        <p>Change the font family, size, weight, and letter spacing to match your brand.</p>
+                    </div>
+                    <div class="step-card glass">
+                        <div class="step-icon">5</div>
+                        <h3>Pick a Output Format</h3>
+                        <p>Select the CSS, HTML, or Roblox tab depending on where you're pasting it.</p>
+                    </div>
+                    <div class="step-card glass">
+                        <div class="step-icon">6</div>
+                        <h3>Copy Code</h3>
+                        <p>Click the copy button and paste it directly into your website or game.</p>
+                    </div>
+                    <div class="step-card glass">
+                        <div class="step-icon">7</div>
+                        <h3>Download as Image</h3>
+                        <p>Need it as a picture? Hit the 'Download as PNG' button to save the preview.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Roblox Section -->
+            <div class="section-wrapper">
+                <h2 class="section-title">Roblox Rich Text Formatting</h2>
+                <p style="text-align: center; color: var(--text-muted); max-width: 800px; margin: 0 auto 2rem;">Roblox allows you to use HTML-like tags to style text in UI elements and games like Pls Donate. Simply generate your text above, click the "Roblox Code" tab, and paste it into your booth!</p>
+                
+                <div class="roblox-grid">
+                    <div class="roblox-card">
+                        <h3 style="color: var(--accent-1); margin-top: 0;">Pls Donate Booth</h3>
+                        <p>Make your booth stand out and get more donations by using thick borders and bright colors like red or green.</p>
+                    </div>
+                    <div class="roblox-card">
+                        <h3 style="color: var(--accent-1); margin-top: 0;">VIP Signs</h3>
+                        <p>Use yellow/gold text with a dark stroke to create a premium looking VIP sign for your custom games.</p>
+                    </div>
+                    <div class="roblox-card">
+                        <h3 style="color: var(--accent-1); margin-top: 0;">Warning Text</h3>
+                        <p>Use red font colors with large sizes and bold weights to draw players' attention to rules or warnings.</p>
+                    </div>
+                    <div class="roblox-card">
+                        <h3 style="color: var(--accent-1); margin-top: 0;">Shop Menus</h3>
+                        <p>Keep shop titles legible by using standard fonts but adding a subtle border to separate text from background UI.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ -->
+            <div class="section-wrapper">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Does this work in Roblox chat?
+                            <i class="fa-solid fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Rich text formatting generally works in UI elements (like TextLabels, TextButtons, and Pls Donate booths) provided the developer enabled the RichText property. It does not work in standard player-to-player chat.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Why don't gradients show up in the Roblox Code tab?
+                            <i class="fa-solid fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Roblox's Rich Text markup language does not support CSS gradients or CSS drop-shadows. The generator automatically filters these out and provides the closest valid Roblox tags (solid colors and basic strokes).</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            How do I use the HTML code?
+                            <i class="fa-solid fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>The HTML tab provides a &lt;span&gt; element with inline CSS styles. You can paste this directly into any HTML document, WordPress editor, or email builder that supports custom HTML.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Are the fonts web-safe?
+                            <i class="fa-solid fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Most of the fonts in our dropdown (Arial, Impact, Courier New) are standard web-safe fonts installed on almost all computers. If you use Inter, ensure you import it from Google Fonts in your project.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Why does the PNG download look slightly different?
+                            <i class="fa-solid fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Browsers render text gradients and strokes in complex ways. We use a screenshot library to convert the HTML to a PNG. While it's highly accurate, very complex combinations might render slightly differently as an image.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Is this tool free?
+                            <i class="fa-solid fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes! TextCraft Pro's HTML Text Generator is 100% free to use for both personal and commercial web/game projects.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer same as rest of site -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h2>TextCraft Pro</h2>
+                    <p>The ultimate tool for generating beautiful text styles.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h3>Tools</h3>
+                        <ul>
+                            <li><a href="index.html">Fancy Text Generator</a></li>
+                            <li><a href="instagram-fonts.html">Instagram Fonts</a></li>
+                            <li><a href="tiktok-bio.html">TikTok Bio</a></li>
+                            <li><a href="html-text-generator.html" class="active">HTML Text</a></li>
+                            <li><a href="discord-text.html">Discord Text</a></li>
+                            <li><a href="emoji-copy.html">Emoji Copy</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Legal</h3>
+                        <ul>
+                            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                            <li><a href="about.html">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Company</h3>
+                        <ul>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="about.html">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TextCraft Pro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Core site script (for theme toggle and FAQ) -->
+    <script src="script.js"></script>
+    
+    <!-- Generator Logic -->
+    <script>
+        // State
+        const state = {
+            text: "Hello World",
+            color1: "#7c3aed",
+            useGradient: false,
+            color2: "#3b82f6",
+            strokeW: 0,
+            strokeC: "#000000",
+            shadowD: 0,
+            shadowB: 0,
+            shadowC: "#000000",
+            size: 48,
+            spacing: 0,
+            opacity: 100,
+            fontF: "Inter, sans-serif",
+            fontW: "800",
+            anim: "none",
+            isRainbow: false
+        };
+
+        const presets = {
+            basic: { color1: "#ffffff", useGradient: false, strokeW: 0, shadowD: 0, shadowB: 0, isRainbow: false },
+            roblox: { color1: "#ff0000", useGradient: false, strokeW: 2, strokeC: "#000000", fontF: "'Impact', sans-serif", fontW: "400", shadowD: 0, isRainbow: false },
+            neon: { color1: "#00ffcc", useGradient: false, shadowB: 15, shadowD: 0, shadowC: "#00ffcc", strokeW: 0, isRainbow: false },
+            gold: { color1: "#ffd700", useGradient: true, color2: "#ffaa00", strokeW: 1, strokeC: "#664400", shadowD: 3, shadowB: 5, shadowC: "#000000", isRainbow: false },
+            rainbow: { isRainbow: true, strokeW: 0, shadowD: 0, useGradient: false },
+            threed: { color1: "#ffffff", useGradient: false, strokeW: 1, strokeC: "#000000", shadowD: 4, shadowB: 0, shadowC: "#333333", isRainbow: false }
+        };
+
+        // DOM Elements
+        const textEl = document.getElementById('styled-text');
+        const codeTextarea = document.getElementById('output-code');
+        const container = document.getElementById('preview-container');
+        
+        let currentTab = 'css';
+
+        function syncInputs() {
+            document.getElementById('ctrl-text').value = state.text;
+            document.getElementById('ctrl-color1').value = state.isRainbow ? "#ff0000" : state.color1;
+            document.getElementById('lbl-color1').textContent = state.color1;
+            document.getElementById('ctrl-gradient').checked = state.useGradient;
+            document.getElementById('gradient-col2-wrap').style.display = state.useGradient ? 'block' : 'none';
+            document.getElementById('ctrl-color2').value = state.color2;
+            document.getElementById('lbl-color2').textContent = state.color2;
+            
+            document.getElementById('ctrl-strokeW').value = state.strokeW;
+            document.getElementById('lbl-strokeW').textContent = state.strokeW + 'px';
+            document.getElementById('ctrl-strokeC').value = state.strokeC;
+            
+            document.getElementById('ctrl-shadowD').value = state.shadowD;
+            document.getElementById('lbl-shadowD').textContent = state.shadowD + 'px';
+            document.getElementById('ctrl-shadowB').value = state.shadowB;
+            document.getElementById('lbl-shadowB').textContent = state.shadowB + 'px';
+            document.getElementById('ctrl-shadowC').value = state.shadowC;
+            
+            document.getElementById('ctrl-size').value = state.size;
+            document.getElementById('lbl-size').textContent = state.size + 'px';
+            document.getElementById('ctrl-spacing').value = state.spacing;
+            document.getElementById('lbl-spacing').textContent = state.spacing + 'px';
+            document.getElementById('ctrl-opacity').value = state.opacity;
+            document.getElementById('lbl-opacity').textContent = state.opacity + '%';
+            
+            document.getElementById('ctrl-fontF').value = state.fontF;
+            document.getElementById('ctrl-fontW').value = state.fontW;
+            document.getElementById('ctrl-anim').value = state.anim;
+        }
+
+        function updatePreview() {
+            textEl.textContent = state.text;
+            
+            // Base styles
+            textEl.style.fontSize = state.size + 'px';
+            textEl.style.fontFamily = state.fontF;
+            textEl.style.fontWeight = state.fontW;
+            textEl.style.letterSpacing = state.spacing + 'px';
+            textEl.style.opacity = state.opacity / 100;
+
+            // Reset classes
+            textEl.className = '';
+            
+            if (state.anim !== 'none') {
+                textEl.classList.add(state.anim);
+            }
+
+            if (state.isRainbow) {
+                textEl.classList.add('rainbow-text');
+                textEl.style.background = 'linear-gradient(to right, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3)';
+                textEl.style.webkitBackgroundClip = 'text';
+                textEl.style.webkitTextFillColor = 'transparent';
+                textEl.style.color = 'transparent';
+            } else if (state.useGradient) {
+                textEl.style.background = `linear-gradient(135deg, ${state.color1}, ${state.color2})`;
+                textEl.style.webkitBackgroundClip = 'text';
+                textEl.style.webkitTextFillColor = 'transparent';
+                textEl.style.color = 'transparent'; // Fallback
+            } else {
+                textEl.style.background = 'none';
+                textEl.style.webkitBackgroundClip = 'border-box';
+                textEl.style.webkitTextFillColor = 'initial';
+                textEl.style.color = state.color1;
+            }
+
+            // Stroke & Shadow
+            // Since we might be using background-clip: text, stroke and shadow must be applied carefully.
+            // filter: drop-shadow works better with background-clip than text-shadow
+            let cssTextShadow = '';
+            let cssFilter = '';
+            let cssStroke = '';
+
+            if (state.strokeW > 0) {
+                cssStroke = `${state.strokeW}px ${state.strokeC}`;
+                textEl.style.webkitTextStroke = cssStroke;
+            } else {
+                textEl.style.webkitTextStroke = '0';
+            }
+
+            if (state.shadowD > 0 || state.shadowB > 0) {
+                // If using gradient/rainbow, drop-shadow filter looks better
+                if (state.useGradient || state.isRainbow) {
+                    textEl.style.textShadow = 'none';
+                    textEl.style.filter = `drop-shadow(${state.shadowD}px ${state.shadowD}px ${state.shadowB}px ${state.shadowC})`;
+                } else {
+                    textEl.style.filter = 'none';
+                    textEl.style.textShadow = `${state.shadowD}px ${state.shadowD}px ${state.shadowB}px ${state.shadowC}`;
+                }
+            } else {
+                textEl.style.textShadow = 'none';
+                textEl.style.filter = 'none';
+            }
+
+            // Flash animation
+            container.classList.add('preview-updated');
+            setTimeout(() => {
+                container.classList.remove('preview-updated');
+            }, 500);
+
+            // Update floating text
+            const floatEl = document.getElementById('floating-styled-text');
+            if (floatEl) {
+                floatEl.textContent = state.text;
+                floatEl.style.cssText = textEl.style.cssText;
+                floatEl.className = textEl.className + ' floating-styled-text';
+                if(state.size > 24) {
+                    floatEl.style.fontSize = '24px';
+                }
+            }
+
+            generateCode();
+        }
+
+        function generateCode() {
+            let code = "";
+            
+            if (currentTab === 'css') {
+                code += `.styled-text {\n`;
+                code += `    font-family: ${state.fontF};\n`;
+                code += `    font-size: ${state.size}px;\n`;
+                code += `    font-weight: ${state.fontW};\n`;
+                if(state.spacing > 0) code += `    letter-spacing: ${state.spacing}px;\n`;
+                if(state.opacity < 100) code += `    opacity: ${state.opacity / 100};\n`;
+                
+                if (state.isRainbow) {
+                    code += `    background: linear-gradient(to right, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);\n`;
+                    code += `    -webkit-background-clip: text;\n`;
+                    code += `    -webkit-text-fill-color: transparent;\n`;
+                } else if (state.useGradient) {
+                    code += `    background: linear-gradient(135deg, ${state.color1}, ${state.color2});\n`;
+                    code += `    -webkit-background-clip: text;\n`;
+                    code += `    -webkit-text-fill-color: transparent;\n`;
+                } else {
+                    code += `    color: ${state.color1};\n`;
+                }
+
+                if (state.strokeW > 0) {
+                    code += `    -webkit-text-stroke: ${state.strokeW}px ${state.strokeC};\n`;
+                }
+
+                if (state.shadowD > 0 || state.shadowB > 0) {
+                    if(state.useGradient || state.isRainbow) {
+                        code += `    filter: drop-shadow(${state.shadowD}px ${state.shadowD}px ${state.shadowB}px ${state.shadowC});\n`;
+                    } else {
+                        code += `    text-shadow: ${state.shadowD}px ${state.shadowD}px ${state.shadowB}px ${state.shadowC};\n`;
+                    }
+                }
+                
+                if (state.anim !== 'none') {
+                    code += `    animation: ${state.anim} 2s infinite;\n`;
+                    code += `    /* Add keyframes to your CSS for the animation to work */\n`;
+                }
+                
+                code += `}`;
+            } 
+            else if (currentTab === 'html') {
+                let styleStr = `font-family: ${state.fontF}; font-size: ${state.size}px; font-weight: ${state.fontW}; `;
+                if(state.spacing > 0) styleStr += `letter-spacing: ${state.spacing}px; `;
+                if(state.opacity < 100) styleStr += `opacity: ${state.opacity / 100}; `;
+                
+                if(state.isRainbow) {
+                    styleStr += `background: linear-gradient(to right, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; `;
+                } else if(state.useGradient) {
+                    styleStr += `background: linear-gradient(135deg, ${state.color1}, ${state.color2}); -webkit-background-clip: text; -webkit-text-fill-color: transparent; `;
+                } else {
+                    styleStr += `color: ${state.color1}; `;
+                }
+                
+                if(state.strokeW > 0) styleStr += `-webkit-text-stroke: ${state.strokeW}px ${state.strokeC}; `;
+                
+                if(state.shadowD > 0 || state.shadowB > 0) {
+                    if(state.useGradient || state.isRainbow) {
+                        styleStr += `filter: drop-shadow(${state.shadowD}px ${state.shadowD}px ${state.shadowB}px ${state.shadowC});`;
+                    } else {
+                        styleStr += `text-shadow: ${state.shadowD}px ${state.shadowD}px ${state.shadowB}px ${state.shadowC};`;
+                    }
+                }
+
+                let classStr = state.anim !== 'none' ? ` class="${state.anim}"` : '';
+                code = `<span style="${styleStr.trim()}"${classStr}>${state.text}</span>`;
+            }
+            else if (currentTab === 'roblox') {
+                // Roblox only supports specific tags
+                // <font color="" size="" face="" weight="">
+                // <stroke color="" thickness="">
+                let robloxFontF = state.fontF.split(',')[0].replace(/['"]/g, ''); // Extract first font name
+                let robloxColor = state.isRainbow ? '#ffffff' : state.color1; // Roblox doesn't support gradients natively in text
+                
+                // Roblox size limit workaround (often clamped or scaled, but we'll output the raw number)
+                let inner = state.text;
+                
+                if(state.strokeW > 0) {
+                    inner = `<stroke color="${state.strokeC}" joins="miter" thickness="${state.strokeW}">${inner}</stroke>`;
+                }
+                
+                code = `<font color="${robloxColor}" size="${state.size}" face="${robloxFontF}" weight="${state.fontW}">${inner}</font>`;
+                
+                if(state.useGradient || state.isRainbow || state.shadowD > 0 || state.shadowB > 0) {
+                    code += `\n\n<!-- Note: Roblox Rich Text does not support Gradients, Drop Shadows, or Letter Spacing. -->`;
+                }
+            }
+
+            codeTextarea.value = code;
+        }
+
+        // Attach Listeners
+        document.getElementById('ctrl-text').addEventListener('input', e => { state.text = e.target.value; updatePreview(); });
+        
+        document.getElementById('ctrl-color1').addEventListener('input', e => { state.color1 = e.target.value; document.getElementById('lbl-color1').textContent = state.color1; state.isRainbow = false; updatePreview(); });
+        document.getElementById('ctrl-color2').addEventListener('input', e => { state.color2 = e.target.value; document.getElementById('lbl-color2').textContent = state.color2; updatePreview(); });
+        document.getElementById('ctrl-gradient').addEventListener('change', e => { state.useGradient = e.target.checked; syncInputs(); updatePreview(); });
+        
+        ['strokeW', 'shadowD', 'shadowB', 'size', 'spacing', 'opacity'].forEach(key => {
+            document.getElementById(`ctrl-${key}`).addEventListener('input', e => { 
+                state[key] = parseInt(e.target.value); 
+                document.getElementById(`lbl-${key}`).textContent = e.target.value + (key === 'opacity' ? '%' : 'px');
+                updatePreview(); 
+            });
+        });
+
+        ['strokeC', 'shadowC'].forEach(key => {
+            document.getElementById(`ctrl-${key}`).addEventListener('input', e => { state[key] = e.target.value; updatePreview(); });
+        });
+
+        ['fontF', 'fontW', 'anim'].forEach(key => {
+            document.getElementById(`ctrl-${key}`).addEventListener('change', e => { state[key] = e.target.value; updatePreview(); });
+        });
+
+        // Tabs
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', e => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                currentTab = e.target.dataset.tab;
+                generateCode();
+            });
+        });
+
+        // Copy Button
+        document.getElementById('copy-code-btn').addEventListener('click', e => {
+            navigator.clipboard.writeText(codeTextarea.value).then(() => {
+                const btn = e.target;
+                const original = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+                btn.style.background = '#10b981';
+                setTimeout(() => {
+                    btn.innerHTML = original;
+                    btn.style.background = 'var(--accent-1)';
+                }, 2000);
+            });
+        });
+
+        // Presets
+        window.applyPreset = function(key, event) {
+            if(event) event.preventDefault();
+            if(presets[key]) {
+                Object.assign(state, presets[key]);
+                syncInputs();
+                updatePreview();
+                document.querySelector('#preview-container').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        };
+
+        // Bg Tester
+        window.testBg = function(color) {
+            container.style.background = color;
+        };
+
+        // Save/Load
+        window.saveStyle = function() {
+            localStorage.setItem('textcraft_html_style', JSON.stringify(state));
+            alert('Style saved successfully!');
+        };
+        
+        window.loadStyle = function() {
+            const saved = localStorage.getItem('textcraft_html_style');
+            if(saved) {
+                Object.assign(state, JSON.parse(saved));
+                syncInputs();
+                updatePreview();
+            } else {
+                alert('No saved style found.');
+            }
+        };
+
+        // Download PNG
+        window.downloadPNG = function() {
+            const btn = document.querySelector('.btn-primary');
+            const originalHtml = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating...';
+            
+            // Temporary hide box shadow and border for clean capture if desired, but let's keep it exact.
+            domtoimage.toPng(container)
+                .then(function (dataUrl) {
+                    var link = document.createElement('a');
+                    link.download = 'styled-text.png';
+                    link.href = dataUrl;
+                    link.click();
+                    btn.innerHTML = '<i class="fa-solid fa-check"></i> Downloaded!';
+                    setTimeout(() => btn.innerHTML = originalHtml, 2000);
+                })
+                .catch(function (error) {
+                    console.error('oops, something went wrong!', error);
+                    alert('Error capturing image. Try turning off animations temporarily.');
+                    btn.innerHTML = originalHtml;
+                });
+        };
+
+        // Scroll Observer for Floating Bar
+        const floatBar = document.getElementById('floating-preview-bar');
+        
+        window.addEventListener('scroll', () => {
+            const rect = container.getBoundingClientRect();
+            // If the bottom of the preview container is above the top of the viewport (with some offset)
+            if (rect.bottom < 50) {
+                floatBar.classList.add('visible');
+            } else {
+                floatBar.classList.remove('visible');
+            }
+        });
+
+        window.scrollToPreview = function() {
+            container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+
+        // Init
+        syncInputs();
+        updatePreview();
+    </script>
+</body>
+</html>
